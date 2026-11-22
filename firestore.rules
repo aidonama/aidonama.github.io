@@ -1,0 +1,39 @@
+rules_version = '2';
+// Правила доступа к базе Tandau (Firebase → Firestore Database → Rules → вставить → Publish).
+// Каждый видит и меняет только свои данные; администратор (документ admins/{uid}) читает всех.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    // Профили пользователей (и сайт, и приложение)
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid);
+      allow delete: if isOwner(uid) || isAdmin();
+
+      // Результаты тестов, прогресс, избранное, чат с ИИ и т.д.
+      match /{rest=**} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow write: if isOwner(uid);
+      }
+    }
+
+    // Список администраторов: создаётся вручную в консоли Firebase
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // Справочники приложения
+    match /educational_programs/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+    match /subject_tests/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+  }
+}

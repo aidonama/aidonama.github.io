@@ -1,0 +1,20 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "narxoz",
+    "name": "Университет Нархоз",
+    "city": "Алматы",
+    "site": "narxoz.edu.kz",
+    "professions": [
+      "econ",
+      "mkt",
+      "mgmt",
+      "lawyer",
+      "data"
+    ],
+    "admission": "Поступление по результатам ЕНТ.",
+    "grants": "Государственные гранты и внутренние скидки."
+  }
+}

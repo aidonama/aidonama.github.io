@@ -1,0 +1,360 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "count": 22,
+  "items": [
+    {
+      "id": "dev",
+      "name": {
+        "ru": "Разработчик ПО",
+        "kk": "Бағдарламалық жасақтама әзірлеушісі"
+      },
+      "domains": {
+        "it": 3,
+        "sci": 1,
+        "eng": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "Информатика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/dev.json"
+    },
+    {
+      "id": "data",
+      "name": {
+        "ru": "Аналитик данных",
+        "kk": "Деректер талдаушысы"
+      },
+      "domains": {
+        "it": 2,
+        "sci": 2,
+        "biz": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "Информатика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/data.json"
+    },
+    {
+      "id": "sec",
+      "name": {
+        "ru": "Специалист по кибербезопасности",
+        "kk": "Киберқауіпсіздік маманы"
+      },
+      "domains": {
+        "it": 3,
+        "law": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "Информатика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/sec.json"
+    },
+    {
+      "id": "ux",
+      "name": {
+        "ru": "UX/UI-дизайнер",
+        "kk": "UX/UI дизайнер"
+      },
+      "domains": {
+        "art": 3,
+        "it": 1,
+        "biz": 1
+      },
+      "entSubjects": [
+        "Творческий экзамен"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/ux.json"
+    },
+    {
+      "id": "doc",
+      "name": {
+        "ru": "Врач",
+        "kk": "Дәрігер"
+      },
+      "domains": {
+        "med": 3,
+        "sci": 1
+      },
+      "entSubjects": [
+        "Биология",
+        "Химия"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/doc.json"
+    },
+    {
+      "id": "pharm",
+      "name": {
+        "ru": "Фармацевт",
+        "kk": "Фармацевт"
+      },
+      "domains": {
+        "med": 2,
+        "sci": 2
+      },
+      "entSubjects": [
+        "Биология",
+        "Химия"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/pharm.json"
+    },
+    {
+      "id": "civil",
+      "name": {
+        "ru": "Инженер-строитель",
+        "kk": "Құрылыс инженері"
+      },
+      "domains": {
+        "eng": 3,
+        "sci": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "Физика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/civil.json"
+    },
+    {
+      "id": "energy",
+      "name": {
+        "ru": "Инженер-энергетик",
+        "kk": "Энергетик инженер"
+      },
+      "domains": {
+        "eng": 3,
+        "sci": 2
+      },
+      "entSubjects": [
+        "Математика",
+        "Физика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/energy.json"
+    },
+    {
+      "id": "arch",
+      "name": {
+        "ru": "Архитектор",
+        "kk": "Сәулетші"
+      },
+      "domains": {
+        "art": 2,
+        "eng": 2
+      },
+      "entSubjects": [
+        "Творческий экзамен"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/arch.json"
+    },
+    {
+      "id": "econ",
+      "name": {
+        "ru": "Экономист / финансист",
+        "kk": "Экономист / қаржыгер"
+      },
+      "domains": {
+        "biz": 3,
+        "sci": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "География"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/econ.json"
+    },
+    {
+      "id": "mkt",
+      "name": {
+        "ru": "Маркетолог",
+        "kk": "Маркетолог"
+      },
+      "domains": {
+        "biz": 2,
+        "art": 2
+      },
+      "entSubjects": [
+        "Математика",
+        "География"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/mkt.json"
+    },
+    {
+      "id": "mgmt",
+      "name": {
+        "ru": "Менеджер / предприниматель",
+        "kk": "Менеджер / кәсіпкер"
+      },
+      "domains": {
+        "biz": 3,
+        "law": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "География"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/mgmt.json"
+    },
+    {
+      "id": "lawyer",
+      "name": {
+        "ru": "Юрист",
+        "kk": "Заңгер"
+      },
+      "domains": {
+        "law": 3,
+        "biz": 1
+      },
+      "entSubjects": [
+        "Всемирная история",
+        "Основы права"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/lawyer.json"
+    },
+    {
+      "id": "tmath",
+      "name": {
+        "ru": "Учитель математики",
+        "kk": "Математика мұғалімі"
+      },
+      "domains": {
+        "edu": 3,
+        "sci": 1
+      },
+      "entSubjects": [
+        "Математика",
+        "Физика"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/tmath.json"
+    },
+    {
+      "id": "tkaz",
+      "name": {
+        "ru": "Учитель казахского языка",
+        "kk": "Қазақ тілі мұғалімі"
+      },
+      "domains": {
+        "edu": 3,
+        "art": 1
+      },
+      "entSubjects": [
+        "Казахский язык",
+        "Казахская литература"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/tkaz.json"
+    },
+    {
+      "id": "eco",
+      "name": {
+        "ru": "Эколог / биолог",
+        "kk": "Эколог / биолог"
+      },
+      "domains": {
+        "sci": 3,
+        "med": 1
+      },
+      "entSubjects": [
+        "Биология",
+        "География"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/eco.json"
+    },
+    {
+      "id": "journ",
+      "name": {
+        "ru": "Журналист",
+        "kk": "Журналист"
+      },
+      "domains": {
+        "art": 2,
+        "law": 1,
+        "edu": 1
+      },
+      "entSubjects": [
+        "Творческий экзамен"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/journ.json"
+    },
+    {
+      "id": "transl",
+      "name": {
+        "ru": "Переводчик / международник",
+        "kk": "Аудармашы / халықаралық маман"
+      },
+      "domains": {
+        "law": 2,
+        "edu": 1,
+        "art": 1
+      },
+      "entSubjects": [
+        "Иностранный язык",
+        "Всемирная история"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/transl.json"
+    },
+    {
+      "id": "coach",
+      "name": {
+        "ru": "Тренер по виду спорта",
+        "kk": "Спорт түрі бойынша жаттықтырушы"
+      },
+      "domains": {
+        "sport": 3,
+        "edu": 1
+      },
+      "entSubjects": [
+        "Творческий экзамен"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/coach.json"
+    },
+    {
+      "id": "pe",
+      "name": {
+        "ru": "Учитель физкультуры",
+        "kk": "Дене шынықтыру мұғалімі"
+      },
+      "domains": {
+        "sport": 2,
+        "edu": 2
+      },
+      "entSubjects": [
+        "Творческий экзамен"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/pe.json"
+    },
+    {
+      "id": "sportmed",
+      "name": {
+        "ru": "Спортивный врач / реабилитолог",
+        "kk": "Спорт дәрігері / реабилитолог"
+      },
+      "domains": {
+        "med": 2,
+        "sport": 2
+      },
+      "entSubjects": [
+        "Биология",
+        "Химия"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/sportmed.json"
+    },
+    {
+      "id": "sportmgr",
+      "name": {
+        "ru": "Спортивный менеджер",
+        "kk": "Спорт менеджері"
+      },
+      "domains": {
+        "sport": 2,
+        "biz": 2
+      },
+      "entSubjects": [
+        "Математика",
+        "География"
+      ],
+      "url": "https://aidonama.github.io/api/v1/professions/sportmgr.json"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "count": 17,
+  "items": [
+    {
+      "id": "nu",
+      "name": "Назарбаев Университет",
+      "city": "Астана",
+      "site": "nu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/nu.json"
+    },
+    {
+      "id": "enu",
+      "name": "ЕНУ им. Л.Н. Гумилёва",
+      "city": "Астана",
+      "site": "enu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+    },
+    {
+      "id": "aitu",
+      "name": "Astana IT University",
+      "city": "Астана",
+      "site": "astanait.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/aitu.json"
+    },
+    {
+      "id": "amu",
+      "name": "Медицинский университет Астана",
+      "city": "Астана",
+      "site": "amu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/amu.json"
+    },
+    {
+      "id": "katu",
+      "name": "Казахский агротехнический исследовательский университет им. С. Сейфуллина",
+      "city": "Астана",
+      "site": "kazatu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/katu.json"
+    },
+    {
+      "id": "kaznu",
+      "name": "КазНУ им. аль-Фараби",
+      "city": "Алматы",
+      "site": "kaznu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+    },
+    {
+      "id": "kbtu",
+      "name": "Казахстанско-Британский технический университет",
+      "city": "Алматы",
+      "site": "kbtu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+    },
+    {
+      "id": "satbayev",
+      "name": "Satbayev University",
+      "city": "Алматы",
+      "site": "satbayev.university",
+      "url": "https://aidonama.github.io/api/v1/universities/satbayev.json"
+    },
+    {
+      "id": "kaznmu",
+      "name": "КазНМУ им. С.Д. Асфендиярова",
+      "city": "Алматы",
+      "site": "kaznmu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kaznmu.json"
+    },
+    {
+      "id": "kaznpu",
+      "name": "КазНПУ им. Абая",
+      "city": "Алматы",
+      "site": "kaznpu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kaznpu.json"
+    },
+    {
+      "id": "kazast",
+      "name": "Казахская академия спорта и туризма",
+      "city": "Алматы",
+      "site": "kazast.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kazast.json"
+    },
+    {
+      "id": "narxoz",
+      "name": "Университет Нархоз",
+      "city": "Алматы",
+      "site": "narxoz.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/narxoz.json"
+    },
+    {
+      "id": "kimep",
+      "name": "Университет КИМЭП",
+      "city": "Алматы",
+      "site": "kimep.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/kimep.json"
+    },
+    {
+      "id": "sdu",
+      "name": "SDU University",
+      "city": "Каскелен",
+      "site": "sdu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+    },
+    {
+      "id": "buketov",
+      "name": "Карагандинский университет им. Е.А. Букетова",
+      "city": "Караганда",
+      "site": "buketov.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/buketov.json"
+    },
+    {
+      "id": "qmu",
+      "name": "Медицинский университет Караганды",
+      "city": "Караганда",
+      "site": "qmu.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/qmu.json"
+    },
+    {
+      "id": "auezov",
+      "name": "ЮКУ им. М. Ауэзова",
+      "city": "Шымкент",
+      "site": "auezov.edu.kz",
+      "url": "https://aidonama.github.io/api/v1/universities/auezov.json"
+    }
+  ]
+}

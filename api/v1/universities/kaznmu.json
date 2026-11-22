@@ -1,0 +1,18 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "kaznmu",
+    "name": "КазНМУ им. С.Д. Асфендиярова",
+    "city": "Алматы",
+    "site": "kaznmu.edu.kz",
+    "professions": [
+      "doc",
+      "pharm",
+      "sportmed"
+    ],
+    "admission": "ЕНТ (биология и химия) и требования для медицинских программ.",
+    "grants": "Государственные гранты, в том числе целевые."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "kaznu",
+    "name": "КазНУ им. аль-Фараби",
+    "city": "Алматы",
+    "site": "kaznu.kz",
+    "professions": [
+      "dev",
+      "data",
+      "sec",
+      "econ",
+      "mkt",
+      "mgmt",
+      "lawyer",
+      "eco",
+      "journ",
+      "transl",
+      "tkaz",
+      "pharm"
+    ],
+    "admission": "Поступление по результатам ЕНТ; на творческие программы — творческие экзамены.",
+    "grants": "Государственные гранты по результатам ЕНТ."
+  }
+}

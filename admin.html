@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tandau — админка</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F4FA;--surface:#fff;--ink:#141B3A;--muted:#5A6386;--line:#DCE1EE;--sky:#0A86AE;--sky-soft:#DDF0F7;--gold:#C98A12;--gold-soft:#FBEFD6;--bad:#BF3F37;--good:#1F7A4D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Golos Text",system-ui,-apple-system,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{font:700 26px/1 Unbounded,system-ui,sans-serif;margin:0}.brand span{color:var(--sky)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,button{font:inherit;color:inherit}
+input,select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px}
+button{border:0;border-radius:10px;padding:9px 14px;min-height:42px;font-weight:600;cursor:pointer;background:var(--sky);color:#fff}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.small{min-height:34px;padding:6px 10px;font-size:13px}
+.muted{color:var(--muted)} .err{color:var(--bad);font-weight:500} .ok{color:var(--good);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi .n{font:700 28px/1.1 Unbounded,system-ui,sans-serif}.kpi .l{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px}
+h2{font:600 16px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 10px}
+.bars div{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--sky),#22c3ee)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f8f9fd;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+tr.u{cursor:pointer} tr.u:hover td{background:#f5f9ff}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sky-soft)}
+.tag.web{background:var(--gold-soft)}
+dialog{border:0;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,27,58,.45)}
+.dlg{padding:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.facts div{background:var(--sky-soft);border-radius:10px;padding:8px 10px}.facts span{display:block;font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+pre{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-size:12px;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><p class="brand">Tand<span>au</span> · админка</p><p class="muted" style="margin:4px 0 0">Пользователи, портреты обучающихся, статистика</p></div>
+ <div class="row hidden" id="topActions">
+  <span class="muted" id="who"></span>
+  <a href="api.html"><button class="ghost small" type="button">REST API</button></a>
+  <button class="ghost small" id="copyToken" type="button">Скопировать API-токен</button>
+  <button class="ghost small" id="logout" type="button">Выйти</button>
+ </div>
+</header>
+
+<!-- вход -->
+<form class="card" id="loginCard" style="max-width:440px" novalidate>
+ <h2>Вход администратора</h2>
+ <p class="muted" style="margin-top:0">Войди своим аккаунтом Tandau (почта и пароль, как в приложении или на сайте).</p>
+ <div style="display:flex;flex-direction:column;gap:10px">
+  <input id="email" type="email" placeholder="Почта" autocomplete="email" required>
+  <input id="pass" type="password" placeholder="Пароль" autocomplete="current-password" required>
+  <button type="submit">Войти</button>
+  <button type="button" class="ghost" id="forgot">Забыли пароль?</button>
+ </div>
+ <p id="loginMsg" role="status"></p>
+</form>
+
+<!-- нет прав -->
+<div class="card hidden" id="noAdmin" style="max-width:760px">
+ <h2>У этого аккаунта нет прав администратора</h2>
+ <p>Чтобы сделать его администратором, один раз в консоли Firebase:</p>
+ <ol>
+  <li>Открой <b>Firestore Database → Data</b>.</li>
+  <li>Нажми <b>+ Start collection</b>, Collection ID: <code>admins</code>.</li>
+  <li>Document ID — вставь свой UID: <code id="myUid"></code> <button class="small ghost" type="button" id="copyUid">Копировать</button></li>
+  <li>Добавь поле <code>role</code> = <code>admin</code> → <b>Save</b>.</li>
+  <li>Убедись, что в <b>Firestore → Rules</b> вставлены правила из файла <a href="firestore.rules" target="_blank">firestore.rules</a> и нажата <b>Publish</b>.</li>
+  <li>Обнови эту страницу.</li>
+ </ol>
+ <p class="err" id="noAdminErr"></p>
+</div>
+
+<!-- панель -->
+<section id="panel" class="hidden">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid2" id="charts"></div>
+ <div class="card" style="margin-bottom:10px">
+  <div class="row">
+   <input id="q" type="search" placeholder="Поиск: имя, почта, город" style="flex:1;min-width:220px">
+   <select id="fGrade"><option value="">Все классы</option><option>9</option><option>10</option><option>11</option></select>
+   <select id="fGender"><option value="">Любой пол</option><option value="f">Женский</option><option value="m">Мужской</option><option value="-">Не указан</option><option value="none">Нет данных</option></select>
+   <select id="fSource"><option value="">Сайт и приложение</option><option value="web">Сайт</option><option value="app">Приложение</option></select>
+   <button class="ghost" id="csv" type="button">Скачать CSV</button>
+   <button class="ghost" id="reload" type="button">Обновить</button>
+  </div>
+ </div>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Имя</th><th>Почта</th><th>Пол</th><th>Возраст</th><th>Класс</th><th>С класса</th><th>Город</th><th>Откуда</th><th>Тесты</th><th>Направление</th><th>Тип</th><th>Профессия</th><th>Регистрация</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table></div>
+ <p class="muted" id="count"></p>
+</section>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDkGvLnNnZeuxrKA-6qli9asljchovVk7w",
+  authDomain: "tandau1-94fc9.firebaseapp.com",
+  projectId: "tandau1-94fc9",
+  storageBucket: "tandau1-94fc9.firebasestorage.app",
+  messagingSenderId: "26068331131"
+});
+const auth = getAuth(app); auth.languageCode = 'ru';
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = (id, on=true) => $(id).classList.toggle('hidden', !on);
+const GENDER = { m:'Мужской', f:'Женский', '-':'Не указан' };
+const DOM = { it:'IT', med:'Медицина', eng:'Инженерия', biz:'Бизнес', art:'Творчество', edu:'Образование', law:'Право', sci:'Наука', sport:'Спорт' };
+let USERS = [];
+
+function toDate(v){
+  if(!v) return null;
+  if(typeof v.toDate === 'function') return v.toDate();
+  if(typeof v === 'number') return new Date(v);
+  if(typeof v === 'string'){ const d=new Date(v); return isNaN(d)?null:d; }
+  if(v.seconds) return new Date(v.seconds*1000);
+  return null;
+}
+const fmt = d => d ? d.toLocaleDateString('ru-RU') : '—';
+
+// Приводим документ (с сайта или из приложения) к одному виду
+function norm(id, d){
+  const p = d.portrait || {};
+  const created = toDate(d.createdAt) || toDate(d.joinedAt);
+  return {
+    id, raw:d, p,
+    name: d.name || [d.firstName, d.lastName].filter(Boolean).join(' ') || p.name || '—',
+    email: d.email || '—',
+    gender: d.gender || p.gender || null,
+    age: d.age ?? p.age ?? null,
+    grade: d.grade ? String(d.grade) : (p.grade ? String(p.grade) : ''),
+    joinGrade: d.joinGrade ? String(d.joinGrade) : (p.joinGrade ? String(p.joinGrade) : ''),
+    city: d.city || p.city || '',
+    source: d.source === 'web' || d.lastSeenWebAt ? 'web' : 'app',
+    tests: p.testsDone ?? null,
+    domain: p.domains && p.domains[0] ? p.domains[0] : null,
+    type: p.type || null,
+    chosen: (p.chosen && p.chosen.name) || d.chosenProfession || '',
+    created,
+    consent: d.consent || null,
+    untScore: d.untScore ?? null
+  };
+}
+
+async function loadUsers(){
+  $('rows').innerHTML = '<tr><td colspan="13" class="muted">Загрузка…</td></tr>';
+  const snap = await getDocs(collection(db, 'users'));
+  USERS = snap.docs.map(x => norm(x.id, x.data())).sort((a,b)=>(b.created?.getTime()||0)-(a.created?.getTime()||0));
+  renderAll();
+}
+
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(), g=$('fGrade').value, gen=$('fGender').value, src=$('fSource').value;
+  return USERS.filter(u =>
+    (!q || [u.name,u.email,u.city].join(' ').toLowerCase().includes(q)) &&
+    (!g || u.grade===g) &&
+    (!gen || (gen==='none' ? !u.gender : u.gender===gen)) &&
+    (!src || u.source===src));
+}
+
+function countBy(list, f){ const m={}; list.forEach(u=>{ const k=f(u); if(k!=null&&k!=='') m[k]=(m[k]||0)+1; }); return m; }
+function bars(title, m, label=k=>k){
+  const ent=Object.entries(m).sort((a,b)=>b[1]-a[1]); const max=Math.max(1,...ent.map(e=>e[1]));
+  return `<div class="card"><h2>${title}</h2><div class="bars">${ent.length?ent.map(([k,v])=>`<div><span>${esc(label(k))}</span><i style="width:${Math.round(v/max*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="muted">Пока нет данных</p>'}</div></div>`;
+}
+
+function renderAll(){
+  const list = filtered();
+  const all = USERS;
+  const ages = all.map(u=>+u.age).filter(a=>a>0);
+  const week = Date.now()-7*864e5;
+  $('kpis').innerHTML = [
+    ['Всего пользователей', all.length],
+    ['Новых за 7 дней', all.filter(u=>u.created && u.created.getTime()>=week).length],
+    ['С сайта / из приложения', `${all.filter(u=>u.source==='web').length} / ${all.filter(u=>u.source==='app').length}`],
+    ['Средний возраст', ages.length ? (ages.reduce((a,b)=>a+b,0)/ages.length).toFixed(1) : '—'],
+    ['Прошли все 3 теста', all.filter(u=>u.tests===3).length],
+  ].map(([l,n])=>`<div class="card kpi"><div class="l">${l}</div><div class="n">${esc(n)}</div></div>`).join('');
+  $('charts').innerHTML =
+    bars('С какого класса пришли', countBy(all,u=>u.joinGrade), k=>k+' класс') +
+    bars('Сейчас в классе', countBy(all,u=>u.grade), k=>k+' класс') +
+    bars('Пол', countBy(all,u=>u.gender), k=>GENDER[k]||k) +
+    bars('Ведущее направление', countBy(all,u=>u.domain&&u.domain.id), k=>DOM[k]||k) +
+    bars('Тип (стиль работы)', countBy(all,u=>u.type));
+  $('rows').innerHTML = list.map((u,i)=>`<tr class="u" data-i="${USERS.indexOf(u)}">
+    <td><b>${esc(u.name)}</b></td><td>${esc(u.email)}</td><td>${esc(GENDER[u.gender]||'—')}</td><td>${esc(u.age??'—')}</td>
+    <td>${esc(u.grade||'—')}</td><td>${esc(u.joinGrade||'—')}</td><td>${esc(u.city||'—')}</td>
+    <td><span class="tag ${u.source}">${u.source==='web'?'сайт':'приложение'}</span></td>
+    <td>${u.tests==null?'—':u.tests+'/3'}</td><td>${u.domain?esc(u.domain.name)+' '+u.domain.score+'%':'—'}</td><td>${esc(u.type||'—')}</td>
+    <td>${esc(u.chosen||'—')}</td><td>${fmt(u.created)}</td></tr>`).join('') || '<tr><td colspan="13" class="muted">Никого не найдено</td></tr>';
+  $('count').textContent = `Показано: ${list.length} из ${all.length}. Нажми на строку, чтобы открыть портрет.`;
+}
+
+function openUser(u){
+  const p=u.p||{};
+  const list=(arr,f)=>arr&&arr.length?arr.map(f).join(', '):'—';
+  $('dlgBody').innerHTML = `
+   <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(u.name)}</h2><button class="ghost small" type="button" id="dlgClose">Закрыть</button></div>
+   <p class="muted" style="margin:6px 0 0">${esc(u.email)} · ${u.source==='web'?'сайт':'приложение'} · регистрация ${fmt(u.created)}</p>
+   <div class="facts">
+    <div><span>Пол</span><b>${esc(GENDER[u.gender]||'—')}</b></div><div><span>Возраст</span><b>${esc(u.age??'—')}</b></div>
+    <div><span>Класс сейчас</span><b>${esc(u.grade||'—')}</b></div><div><span>Пришёл в классе</span><b>${esc(u.joinGrade||'—')}</b></div>
+    <div><span>Город</span><b>${esc(u.city||'—')}</b></div><div><span>Этап</span><b>${esc(p.stageName||'—')}</b></div>
+    <div><span>Готовность к ЕНТ</span><b>${p.entReadiness!=null?p.entReadiness+'%':(u.untScore!=null?'балл ЕНТ '+u.untScore:'—')}</b></div>
+    <div><span>Согласие</span><b>${u.consent?('да, '+esc((u.consent.at||'').slice(0,10))):'нет данных'}</b></div>
+   </div>
+   <h2>Портрет обучающегося</h2>
+   <p>${esc(p.summary||'Портрет появится, когда пользователь заполнит анкету и пройдёт тесты на сайте.')}</p>
+   <p><b>Направления:</b> ${list(p.domains,x=>esc(x.name)+' '+x.score+'%')}<br>
+      <b>Тип:</b> ${esc(p.type||'—')}${p.typeTraits?' — '+esc(p.typeTraits.join('; ').toLowerCase()):''}<br>
+      <b>Сильные стороны:</b> ${list(p.strengths,x=>esc(x.name))}<br>
+      <b>Подходящие профессии:</b> ${list(p.recommended,x=>esc(x.name)+' '+x.match+'%')}<br>
+      <b>Выбрал(а):</b> ${esc((p.chosen&&p.chosen.name)||u.chosen||'—')}${p.entPair?' · ЕНТ: '+esc(p.entPair):''}</p>
+   <div class="row"><button type="button" id="resetUser">Отправить ссылку для сброса пароля</button><span id="resetMsg"></span></div>
+   <details style="margin-top:12px"><summary class="muted">Все поля документа (JSON)</summary><pre>${esc(JSON.stringify(u.raw,null,2))}</pre></details>`;
+  $('dlg').showModal();
+  $('dlgClose').onclick=()=>$('dlg').close();
+  $('resetUser').onclick=async()=>{ try{ await sendPasswordResetEmail(auth,u.email); $('resetMsg').innerHTML='<span class="ok">Письмо отправлено</span>'; }catch(e){ $('resetMsg').innerHTML='<span class="err">'+esc(e.code||e)+'</span>'; } };
+}
+
+function toCSV(){
+  const head=['uid','name','email','gender','age','grade','joinGrade','city','source','testsDone','topDomain','type','strengths','recommended','chosen','entReadiness','created','summary'];
+  const rows=filtered().map(u=>[u.id,u.name,u.email,GENDER[u.gender]||'',u.age??'',u.grade,u.joinGrade,u.city,u.source,u.tests??'',u.domain?u.domain.name:'',u.type||'',
+    (u.p.strengths||[]).map(x=>x.name).join('; '),(u.p.recommended||[]).map(x=>x.name).join('; '),u.chosen,u.p.entReadiness??'',u.created?u.created.toISOString():'',u.p.summary||'']);
+  const csv='﻿'+[head,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='tandau-users.csv'; a.click();
+}
+
+$('loginCard').addEventListener('submit', async e=>{
+  e.preventDefault(); $('loginMsg').textContent='Вход…'; $('loginMsg').className='muted';
+  try{ await signInWithEmailAndPassword(auth, $('email').value.trim().toLowerCase(), $('pass').value); $('loginMsg').textContent=''; }
+  catch(err){ $('loginMsg').className='err'; $('loginMsg').textContent = err.code==='auth/invalid-credential'?'Неверная почта или пароль.':err.code==='auth/too-many-requests'?'Слишком много попыток, подожди пару минут.':'Ошибка: '+(err.code||err); }
+});
+$('forgot').onclick = async ()=>{
+  const em=$('email').value.trim().toLowerCase(); if(!em){ $('loginMsg').className='err'; $('loginMsg').textContent='Сначала впиши почту.'; return; }
+  try{ await sendPasswordResetEmail(auth, em); $('loginMsg').className='ok'; $('loginMsg').textContent='Если такой аккаунт есть, письмо со ссылкой отправлено.'; }
+  catch(err){ $('loginMsg').className='err'; $('loginMsg').textContent='Ошибка: '+(err.code||err); }
+};
+$('logout').onclick=()=>signOut(auth);
+$('copyUid').onclick=()=>navigator.clipboard.writeText($('myUid').textContent);
+$('copyToken').onclick=async()=>{ const t=await auth.currentUser.getIdToken(); await navigator.clipboard.writeText(t); $('copyToken').textContent='Токен скопирован (действует 1 час)'; setTimeout(()=>$('copyToken').textContent='Скопировать API-токен',3000); };
+['q','fGrade','fGender','fSource'].forEach(id=>$(id).addEventListener('input',renderAll));
+$('csv').onclick=toCSV; $('reload').onclick=()=>loadUsers().catch(showErr);
+$('rows').addEventListener('click',e=>{ const tr=e.target.closest('tr.u'); if(tr) openUser(USERS[+tr.dataset.i]); });
+
+function showErr(e){
+  console.warn(e);
+  show('panel',false); show('noAdmin',true);
+  $('noAdminErr').textContent = e && e.code==='permission-denied'
+    ? 'База не даёт прочитать список пользователей. Проверь, что правила из firestore.rules опубликованы и что документ admins/'+(auth.currentUser?.uid||'…')+' создан.'
+    : 'Ошибка: '+(e.code||e.message||e);
+}
+
+onAuthStateChanged(auth, async user=>{
+  show('loginCard', !user); show('topActions', !!user); show('panel', false); show('noAdmin', false);
+  if(!user) return;
+  $('who').textContent = user.email; $('myUid').textContent = user.uid;
+  try{
+    const a = await getDoc(doc(db,'admins',user.uid));
+    if(!a.exists()){ show('noAdmin', true); return; }
+    show('panel', true);
+    await loadUsers();
+  }catch(e){ showErr(e); }
+});
+</script>
+</body>
+</html>

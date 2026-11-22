@@ -1,0 +1,102 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "sec",
+    "name": {
+      "ru": "Специалист по кибербезопасности",
+      "kk": "Киберқауіпсіздік маманы"
+    },
+    "aliases": [
+      "кибербезопасность",
+      "хакер",
+      "безопасность",
+      "cybersecurity"
+    ],
+    "domains": {
+      "it": 3,
+      "law": 1
+    },
+    "strengths": [
+      "analytic",
+      "precision"
+    ],
+    "entSubjects": [
+      "Математика",
+      "Информатика"
+    ],
+    "schoolSubjects": [
+      "Математика",
+      "Информатика"
+    ],
+    "description": "Защищает системы и данные от взломов: ищет уязвимости, настраивает защиту и расследует инциденты.",
+    "duties": [
+      "Проверять системы на уязвимости",
+      "Настраивать средства защиты",
+      "Реагировать на атаки",
+      "Обучать сотрудников безопасной работе"
+    ],
+    "skills": [
+      "Сети и операционные системы",
+      "Внимание к деталям",
+      "Этика и знание законов",
+      "Английский язык"
+    ],
+    "programs": [
+      "Информационная безопасность",
+      "Системы информационной безопасности"
+    ],
+    "jobs": [
+      "Банки",
+      "IT-компании",
+      "Государственные структуры",
+      "Компании-аудиторы"
+    ],
+    "growth": "Аналитик SOC → пентестер или архитектор безопасности → руководитель службы ИБ.",
+    "universities": [
+      {
+        "id": "nu",
+        "name": "Назарбаев Университет",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/nu.json"
+      },
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "aitu",
+        "name": "Astana IT University",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/aitu.json"
+      },
+      {
+        "id": "kaznu",
+        "name": "КазНУ им. аль-Фараби",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+      },
+      {
+        "id": "kbtu",
+        "name": "Казахстанско-Британский технический университет",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+      },
+      {
+        "id": "satbayev",
+        "name": "Satbayev University",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/satbayev.json"
+      },
+      {
+        "id": "sdu",
+        "name": "SDU University",
+        "city": "Каскелен",
+        "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+      }
+    ]
+  }
+}

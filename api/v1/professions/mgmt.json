@@ -1,0 +1,95 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "mgmt",
+    "name": {
+      "ru": "Менеджер / предприниматель",
+      "kk": "Менеджер / кәсіпкер"
+    },
+    "aliases": [
+      "менеджер",
+      "предприниматель",
+      "бизнес",
+      "свой бизнес"
+    ],
+    "domains": {
+      "biz": 3,
+      "law": 1
+    },
+    "strengths": [
+      "leader",
+      "communic"
+    ],
+    "entSubjects": [
+      "Математика",
+      "География"
+    ],
+    "schoolSubjects": [
+      "Математика",
+      "География"
+    ],
+    "description": "Организует работу команды или создаёт свой бизнес: ставит цели, распределяет ресурсы, отвечает за результат.",
+    "duties": [
+      "Планировать работу",
+      "Руководить командой",
+      "Вести переговоры",
+      "Отвечать за финансы проекта"
+    ],
+    "skills": [
+      "Лидерство",
+      "Переговоры",
+      "Финансовая грамотность",
+      "Решение проблем"
+    ],
+    "programs": [
+      "Менеджмент",
+      "Бизнес-администрирование"
+    ],
+    "jobs": [
+      "Компании любых отраслей",
+      "Свой бизнес",
+      "Стартапы"
+    ],
+    "growth": "Менеджер проекта → руководитель отдела → директор или основатель компании.",
+    "universities": [
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "aitu",
+        "name": "Astana IT University",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/aitu.json"
+      },
+      {
+        "id": "kaznu",
+        "name": "КазНУ им. аль-Фараби",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+      },
+      {
+        "id": "kbtu",
+        "name": "Казахстанско-Британский технический университет",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+      },
+      {
+        "id": "narxoz",
+        "name": "Университет Нархоз",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/narxoz.json"
+      },
+      {
+        "id": "kimep",
+        "name": "Университет КИМЭП",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kimep.json"
+      }
+    ]
+  }
+}

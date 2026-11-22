@@ -1,0 +1,22 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "buketov",
+    "name": "Карагандинский университет им. Е.А. Букетова",
+    "city": "Караганда",
+    "site": "buketov.edu.kz",
+    "professions": [
+      "tmath",
+      "tkaz",
+      "eco",
+      "lawyer",
+      "dev",
+      "econ",
+      "journ"
+    ],
+    "admission": "Поступление по результатам ЕНТ.",
+    "grants": "Государственные гранты по результатам ЕНТ."
+  }
+}

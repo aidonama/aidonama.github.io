@@ -1,0 +1,91 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "transl",
+    "name": {
+      "ru": "Переводчик / международник",
+      "kk": "Аудармашы / халықаралық маман"
+    },
+    "aliases": [
+      "переводчик",
+      "международные отношения",
+      "дипломат",
+      "аудармашы"
+    ],
+    "domains": {
+      "law": 2,
+      "edu": 1,
+      "art": 1
+    },
+    "strengths": [
+      "communic",
+      "empathy"
+    ],
+    "entSubjects": [
+      "Иностранный язык",
+      "Всемирная история"
+    ],
+    "schoolSubjects": [
+      "Иностранный язык",
+      "История",
+      "Литература"
+    ],
+    "description": "Помогает людям и странам понимать друг друга: переводит тексты и переговоры, работает в международных проектах.",
+    "duties": [
+      "Переводить документы и речь",
+      "Сопровождать переговоры",
+      "Готовить аналитику по странам"
+    ],
+    "skills": [
+      "Свободный иностранный язык",
+      "Знание истории и культуры",
+      "Грамотность",
+      "Тактичность"
+    ],
+    "programs": [
+      "Переводческое дело",
+      "Международные отношения"
+    ],
+    "jobs": [
+      "Международные компании",
+      "МИД и посольства",
+      "Бюро переводов",
+      "Туризм"
+    ],
+    "growth": "Переводчик → синхронист или дипломат → руководитель международного отдела.",
+    "universities": [
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "kaznu",
+        "name": "КазНУ им. аль-Фараби",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+      },
+      {
+        "id": "kaznpu",
+        "name": "КазНПУ им. Абая",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznpu.json"
+      },
+      {
+        "id": "kimep",
+        "name": "Университет КИМЭП",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kimep.json"
+      },
+      {
+        "id": "sdu",
+        "name": "SDU University",
+        "city": "Каскелен",
+        "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+      }
+    ]
+  }
+}

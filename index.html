@@ -92,6 +92,17 @@ label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14p
 .li:first-child{border-top:0}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sky-soft);flex:none;font-family:var(--display);font-size:13px;font-weight:700}
 .ico.gold{background:var(--gold-soft)}
+.consent-box{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:var(--sky-soft)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;font-weight:500}
+.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--sky)}
+.consent a{color:var(--sky);font-weight:600}
+.okmsg{padding:12px 14px;border-radius:12px;background:#e7f7ee;color:#14532d;font-weight:500}
+.pfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pfacts div{background:var(--sky-soft);border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pfacts span{font-size:11px;color:var(--muted)} .pfacts b{font-family:var(--display);font-size:16px}
+.prow{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.pbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--sky),#22c3ee)}
 /* номера вузов */
 .unum{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--display);font-weight:700;font-size:20px;color:#fff;
  background:linear-gradient(135deg,#1e3a8a,#0ea5e9);box-shadow:0 8px 16px -8px #0ea5e9,inset 0 1px 0 rgba(255,255,255,.35);animation:upop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0ms);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
@@ -529,7 +540,7 @@ const T = {
   aiTitle:"Қыран", aiHint:"Я Қыран. Спроси меня о профессиях, вузах, ЕНТ и поступлении — отвечу просто и по делу", aiConsent:"Учитывать мои тесты и предметы", send:"Отправить", aiPlaceholder:"Спроси Қырана…",
   aiOnline:"Онлайн", aiOffline:"Офлайн", aiThinking:"Думаю…",
   none:"Пока не выбрано", contentRu:"Подробное описание пока на русском языке.",
-  pct:"%", dataLocal:"Аккаунты и прогресс хранятся в браузере на этом телефоне. Если очистить данные браузера, прогресс удалится.",
+  pct:"%", dataLocal:"Аккаунт и прогресс сохраняются в базе Tandau (Firebase), поэтому их можно открыть и на другом устройстве. Подробнее — в <a href=\"terms.html\">Пользовательском соглашении</a>.",
   deleteAcc:"Удалить аккаунт", deleteAccQ:"Удалить аккаунт и все его данные с этого устройства? Это нельзя отменить.",
   installT:"Установи Tandau на телефон", installIos:"iPhone: открой ссылку в Safari → кнопка «Поделиться» → «На экран „Домой“».", installAndroid:"Android: открой в Chrome → меню ⋮ → «Добавить на главный экран».", installNote:"Tandau появится на экране с иконкой и будет открываться как обычное приложение.", hide:"Скрыть", proverbDay:"Пословица дня",
   taskTest:"Продолжить «{x}»", taskTestNew:"Пройти «{x}»", taskProf:"Выбрать профессию из рекомендаций", taskUni:"Сохранить подходящий вуз", taskEnt:"Пробный тест: {x}", taskTopic:"Повторить тему «{x}» ({s})",
@@ -573,7 +584,7 @@ const T = {
   aiTitle:"Қыран", aiHint:"Мен Қыранмын. Мамандық, ЖОО, ҰБТ және түсу туралы сұра — қарапайым әрі нақты жауап беремін", aiConsent:"Тесттерім мен пәндерімді ескеру", send:"Жіберу", aiPlaceholder:"Қыраннан сұра…",
   aiOnline:"Онлайн", aiOffline:"Офлайн", aiThinking:"Ойланып жатырмын…",
   none:"Әзірге таңдалмаған", contentRu:"Толық сипаттама әзірге орыс тілінде.",
-  pct:"%", dataLocal:"Аккаунттар мен прогресс осы телефонның браузерінде сақталады. Браузер деректерін тазаласаң, прогресс өшеді.",
+  pct:"%", dataLocal:"Аккаунт пен прогресс Tandau базасында (Firebase) сақталады, сондықтан оларды басқа құрылғыдан да ашуға болады. Толығырақ — <a href=\"terms.html\">Пайдаланушы келісімінде</a>.",
   deleteAcc:"Аккаунтты жою", deleteAccQ:"Аккаунт пен оның барлық деректерін осы құрылғыдан жою керек пе? Мұны қайтару мүмкін емес.",
   installT:"Tandau-ды телефонға орнат", installIos:"iPhone: сілтемені Safari-де аш → «Бөлісу» батырмасы → «Басты экранға».", installAndroid:"Android: Chrome-да аш → ⋮ мәзірі → «Басты экранға қосу».", installNote:"Tandau экранда белгішемен пайда болып, кәдімгі қосымша сияқты ашылады.", hide:"Жасыру", proverbDay:"Күннің мақалы",
   taskTest:"«{x}» жалғастыру", taskTestNew:"«{x}» тестінен өту", taskProf:"Ұсыныстардан мамандық таңдау", taskUni:"Лайық ЖОО-ны сақтау", taskEnt:"Сынақ тест: {x}", taskTopic:"«{x}» тақырыбын қайталау ({s})",
@@ -584,6 +595,8 @@ const T = {
 };
 let LANG = 'ru';
 const t = k => (T[LANG][k] ?? T.ru[k] ?? k);
+const tx = (ru, kk) => LANG==='kk' ? kk : ru;
+const TERMS_VER = '2026-11-23';
 const L = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[LANG] ?? o.ru) : o;
 
 /* ========================== DATA ========================== */
@@ -1006,7 +1019,70 @@ function freshUser(email){
 
 /* ========================== STATE ========================== */
 const S = { uid:null, u:null, screen:'auth', p:{}, stack:[], authMode:'register', err:'', ai:null, aiBusy:false, entRun:null, filters:{profQ:'',profDom:'',uniCity:'',uniProf:'',uniPair:'',uniQ:''}, cmp:[], confirmLogout:false };
-function saveU(){ if(S.uid) store.set('tandau.user.'+S.uid, S.u); }
+function saveU(){ if(S.uid) store.set('tandau.user.'+S.uid, S.u); fbSyncSoon(); }
+let fbSyncTimer=null;
+function fbSyncSoon(){ clearTimeout(fbSyncTimer); fbSyncTimer=setTimeout(fbSync, 2500); }
+function fbSync(){
+ const fb=window.TandauFB, u=S.u; if(!fb || !u || !fb.uid()) return;
+ const pr=u.profile||{};
+ const data={ email:u.email, consent:u.consent||null, lastSeenWebAt:new Date().toISOString() };
+ if(u.profile){ Object.assign(data,{ name:(pr.first+' '+pr.last).trim(), firstName:pr.first, lastName:pr.last, gender:pr.gender||null, age:pr.age!=null&&pr.age!==''?+pr.age:null,
+   grade:String(pr.grade||''), joinGrade:pr.joinGrade?String(pr.joinGrade):null, joinedAt:pr.joinedAt||null, city:pr.city||'', interests:pr.interests||[], subjects:pr.subjects||[] }); }
+ try{ data.portrait=portrait(u); }catch(e){ console.warn('portrait',e); }
+ fb.saveProfile(data).catch(e=>console.warn('Firestore sync',e));
+}
+const GENDER = { m:{ru:'мужской',kk:'ер'}, f:{ru:'женский',kk:'әйел'}, '-':{ru:'не указан',kk:'көрсетілмеген'} };
+// Портрет обучающегося: кто он, что ему интересно, какой у него стиль, к чему он ближе и насколько готов к ЕНТ.
+function portrait(u){
+ const pr=u.profile||{}, o={};
+ o.name=((pr.first||'')+' '+(pr.last||'')).trim();
+ o.gender=pr.gender||null; o.age=pr.age!=null&&pr.age!==''?+pr.age:null; o.grade=pr.grade||null; o.joinGrade=pr.joinGrade||null; o.city=pr.city||'';
+ o.likedDomains=(pr.interests||[]).map(k=>DOMAINS[k]?DOMAINS[k].ru:k);
+ if(u.tests.interest.done){ const d=domainScores(u); o.domains=Object.keys(d).sort((a,b)=>d[b]-d[a]).slice(0,3).map(k=>({id:k,name:DOMAINS[k].ru,score:Math.round(d[k]*100)})); }
+ if(u.tests.personality.done){ const ty=persType(u); o.type=ty; o.typeTraits=ty.split('').map(c=>PERS[c]?PERS[c].ru:'').filter(Boolean); }
+ if(u.tests.strengths.done){ const st=strengthScores(u); o.strengths=Object.keys(st).sort((a,b)=>st[b]-st[a]).slice(0,3).map(k=>({id:k,name:STRENGTHS[k].ru,score:Math.round(st[k]*100)})); }
+ const rec=recommend(u).slice(0,3); if(rec.length) o.recommended=rec.map(r=>({id:r.p.id,name:r.p.name.ru,match:Math.round(r.score*100)}));
+ o.chosen=u.chosen&&PROF[u.chosen]?{id:u.chosen,name:PROF[u.chosen].name.ru}:null;
+ o.entPair=u.pair?(Array.isArray(u.pair)?u.pair.join(' + '):String(u.pair)):null;
+ o.entReadiness=entProgress(u); o.entAttempts=(u.ent||[]).length;
+ o.testsDone=TEST_IDS.filter(k=>u.tests[k].done).length;
+ o.stage = !o.testsDone ? 'explore' : !o.chosen ? 'define' : (o.entAttempts ? 'prepare' : 'chosen');
+ const STAGE={explore:'Исследует себя',define:'Определяется с профессией',chosen:'Выбрал(а) профессию',prepare:'Готовится к ЕНТ'};
+ o.stageName=STAGE[o.stage];
+ const parts=[];
+ parts.push(`${o.name||'Ученик'}${o.age?', '+o.age+' лет':''}${o.grade?', '+o.grade+' класс':''}${o.joinGrade&&o.joinGrade!==o.grade?' (пришёл(ла) в '+o.joinGrade+' классе)':''}${o.city?', хочет учиться: '+o.city:''}.`);
+ if(o.domains) parts.push('Ведущие интересы: '+o.domains.map(x=>x.name+' '+x.score+'%').join(', ')+'.');
+ else if(o.likedDomains.length) parts.push('Отметил(а) интересы: '+o.likedDomains.join(', ')+'.');
+ if(o.type) parts.push('Стиль работы '+o.type+': '+o.typeTraits.join('; ').toLowerCase()+'.');
+ if(o.strengths) parts.push('Сильные стороны: '+o.strengths.map(x=>x.name.toLowerCase()).join(', ')+'.');
+ if(o.recommended) parts.push('Подходящие профессии: '+o.recommended.map(x=>x.name+' ('+x.match+'%)').join(', ')+'.');
+ if(o.chosen) parts.push('Выбор: '+o.chosen.name+(o.entPair?', предметы ЕНТ: '+o.entPair:'')+'.');
+ parts.push('Этап: '+o.stageName.toLowerCase()+'; готовность к ЕНТ '+o.entReadiness+'%.');
+ o.summary=parts.join(' ');
+ o.updatedAt=new Date().toISOString();
+ return o;
+}
+function vPortrait(u){
+ const o=portrait(u);
+ const bar=v=>`<div class="pbar"><i style="width:${Math.max(4,Math.min(100,v))}%"></i></div>`;
+ const g=o.gender&&GENDER[o.gender]?L(GENDER[o.gender]):'—';
+ return `<div class="card stack portrait">
+  <div class="row"><div class="grow"><div class="eyebrow">${tx('Портрет обучающегося','Оқушы портреті')}</div><div class="h2" style="margin-top:4px">${esc(tx(o.stageName,{explore:'Өзін зерттеуде',define:'Мамандықты анықтауда',chosen:'Мамандық таңдады',prepare:'ҰБТ-ға дайындалуда'}[o.stage]))}</div></div>
+   <span class="tag">${o.testsDone}/3 ${tx('теста','тест')}</span></div>
+  <div class="pfacts">
+   <div><span>${tx('Возраст','Жасы')}</span><b>${o.age??'—'}</b></div>
+   <div><span>${tx('Пол','Жынысы')}</span><b>${esc(g)}</b></div>
+   <div><span>${tx('Класс','Сынып')}</span><b>${o.grade??'—'}</b></div>
+   <div><span>${tx('С класса','Қай сыныптан')}</span><b>${o.joinGrade?o.joinGrade+' '+tx('кл.','сын.'):'—'}</b></div>
+  </div>
+  ${o.domains?`<div><div class="eyebrow">${t('yourDomains')}</div>${o.domains.map(x=>`<div class="prow"><span>${esc(L(DOMAINS[x.id]))}</span><b class="num">${x.score}%</b></div>${bar(x.score)}`).join('')}</div>`:''}
+  ${o.type?`<div><div class="eyebrow">${t('yourStyle')}</div><p style="margin:4px 0 0"><b>${o.type}</b> — ${esc(o.type.split('').map(c=>PERS[c]?L(PERS[c]):'').join('; ').toLowerCase())}</p></div>`:''}
+  ${o.strengths?`<div><div class="eyebrow">${t('yourStrengths')}</div><div class="chips">${o.strengths.map(x=>`<span class="tag">${esc(L(STRENGTHS[x.id]))}</span>`).join('')}</div></div>`:''}
+  ${o.recommended?`<div><div class="eyebrow">${t('recTitle')}</div><div class="chips">${o.recommended.map(x=>`<button class="chip" data-a="prof:${x.id}">${esc(L(PROF[x.id].name))} · ${x.match}%</button>`).join('')}</div></div>`:''}
+  <div><div class="prow"><span>${t('entProg')}</span><b class="num">${o.entReadiness}%</b></div>${bar(o.entReadiness)}</div>
+  ${!o.testsDone?`<button class="btn soft" data-a="tab:tests">${tx('Пройди тесты, чтобы портрет стал точнее','Портрет нақтырақ болу үшін тесттерден өт')}</button>`:''}
+ </div>`;
+}
 function go(screen, p={}, push=true){ if(push && S.screen!==screen) S.stack.push([S.screen,S.p]); S.screen=screen; S.p=p; S.err=''; S.confirmLogout=false; render(); window.scrollTo(0,0); }
 function back(){ const prev = S.stack.pop(); if(prev){ S.screen=prev[0]; S.p=prev[1]; } else { S.screen='home'; S.p={}; } S.err=''; render(); window.scrollTo(0,0); }
 function tab(screen){ S.stack=[]; S.screen=screen; S.p={}; S.err=''; S.confirmLogout=false; render(); window.scrollTo(0,0); }
@@ -1278,7 +1354,7 @@ function openScene(kind, k){
 // Есть ли глава, которую пора отпраздновать?
 function checkStory(){
  const u=S.u; if(!u||!u.profile||S.scene) return;
- if(['auth','onboard','run','ai'].includes(S.screen) || (S.screen==='entrun' && !(S.entRun&&S.entRun.finished))) return;
+ if(['auth','consent','onboard','run','ai'].includes(S.screen) || (S.screen==='entrun' && !(S.entRun&&S.entRun.finished))) return;
  const st=ensureStory(u);
  if(!st.prologue){ openScene('prologue'); return; }
  const chs=chapters(u);
@@ -1305,6 +1381,7 @@ function vScene(){
 
 /* ========================== SCREENS ========================== */
 function vAuth(){
+ if(S.authMode==='reset') return vReset();
  const reg = S.authMode==='register';
  return `<div class="row" style="justify-content:flex-end;padding-top:16px">${langSw()}</div>
  <div class="auth-hero vhero">${heroBg()}<div class="vh-in">${shanyrak(84,'spin','#FFD27A')}<p class="brand" style="margin-top:12px">Tand<span>au</span></p><p style="margin:6px 0 0;font-size:16px">${t('tagline')}</p>
@@ -1314,7 +1391,8 @@ function vAuth(){
   ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
   <label class="f">${t('email')}<input class="input" id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(S.authEmail||'')}" required></label>
   <label class="f">${t('password')}<input class="input" id="pw" type="password" autocomplete="${reg?'new-password':'current-password'}" required></label>
-  ${reg?`<label class="f">${t('password2')}<input class="input" id="pw2" type="password" autocomplete="new-password" required></label>`:''}
+  ${reg?`<label class="f">${t('password2')}<input class="input" id="pw2" type="password" autocomplete="new-password" required></label>
+  ${consentBoxes()}`:`<button type="button" class="link small" style="align-self:flex-end;margin-top:-4px" data-a="forgot">${tx('Забыли пароль?','Құпиясөзді ұмыттыңыз ба?')}</button>`}
   <button class="btn block" type="submit">${reg?t('register'):t('login')}</button>
   <div class="row small" style="justify-content:center">${reg?t('haveAcc'):t('noAcc')} <button type="button" class="link" data-a="authmode">${reg?t('login'):t('register')}</button></div>
  </form>
@@ -1337,12 +1415,66 @@ function fbReady(ms=4000){
  if(window.TandauFB) return Promise.resolve(window.TandauFB);
  return new Promise(res=>{ const tm=setTimeout(()=>res(null),ms); window.addEventListener('tandau-fb-ready',()=>{clearTimeout(tm);res(window.TandauFB);},{once:true}); });
 }
+function consentBoxes(){
+ return `<div class="consent-box">
+  <label class="consent"><input type="checkbox" id="agTerms" ${S.agTerms?'checked':''}><span>${tx('Я прочитал(а) и принимаю','Мен оқыдым және қабылдаймын')} <a href="terms.html" target="_blank" rel="noopener">${tx('Пользовательское соглашение и Политику конфиденциальности','Пайдаланушы келісімі мен Құпиялылық саясатын')}</a></span></label>
+  <label class="consent"><input type="checkbox" id="agParent" ${S.agParent?'checked':''}><span>${tx('Мне есть 18 лет — или мой родитель (законный представитель) прочитал соглашение и согласен на обработку моих данных, в том числе на их хранение на серверах за пределами Казахстана','Маған 18 жас толды — немесе ата-анам (заңды өкілім) келісімді оқып, деректерімді өңдеуге, соның ішінде Қазақстаннан тыс серверлерде сақтауға келіседі')}</span></label>
+ </div>`;
+}
+// Показать ошибку, не перерисовывая форму (чтобы не стирались введённые пароли)
+function softErr(formId){
+ const f=document.getElementById(formId); if(!f) return render();
+ let e=f.querySelector('.err'); if(!e){ e=document.createElement('div'); e.className='err'; e.setAttribute('role','alert'); const h=f.querySelector('.h2'); h?h.after(e):f.prepend(e); }
+ e.textContent=S.err; e.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function readConsent(){
+ const a=document.getElementById('agTerms'), b=document.getElementById('agParent');
+ S.agTerms=!!(a&&a.checked); S.agParent=!!(b&&b.checked);
+ return S.agTerms && S.agParent;
+}
+const consentErr = () => tx('Чтобы продолжить, отметь обе галочки: согласие с условиями и согласие (твоё или родителя).','Жалғастыру үшін екі белгіні де қой: шарттармен келісім және келісім (өзіңнің немесе ата-анаңның).');
+const newConsent = () => ({terms:true, parental:true, version:TERMS_VER, at:new Date().toISOString()});
+
+function vConsent(){
+ return `<div class="top"><h1>${tx('Пару важных слов','Бірнеше маңызды сөз')}</h1>${langSw()}</div>
+ <div class="card stack">
+  <p style="margin:0">${tx('Мы обновили правила Tandau: теперь твой профиль и результаты тестов хранятся в базе, чтобы их не потерять. Многие пользователи младше 18 лет, поэтому нужно согласие — твоё или родителя.','Tandau ережелерін жаңарттық: енді профилің мен тест нәтижелерің жоғалмас үшін базада сақталады. Пайдаланушылардың көбі 18 жасқа толмаған, сондықтан келісім керек — өзіңнің немесе ата-анаңның.')}</p>
+  ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
+  ${consentBoxes()}
+  <button class="btn block" data-a="consentok">${tx('Продолжить','Жалғастыру')}</button>
+  <button class="btn ghost block" data-a="logoutyes">${t('logout')}</button>
+ </div>`;
+}
+function vReset(){
+ return `<div class="row" style="justify-content:flex-end;padding-top:16px">${langSw()}</div>
+ <form class="card stack" id="resetForm" novalidate style="margin-top:20px">
+  <div class="h2">${tx('Восстановление пароля','Құпиясөзді қалпына келтіру')}</div>
+  <p class="muted" style="margin:0">${tx('Введи почту, с которой регистрировался(ась). Мы пришлём письмо со ссылкой, по ней можно задать новый пароль.','Тіркелген поштаңды енгіз. Жаңа құпиясөз орнатуға арналған сілтемесі бар хат жібереміз.')}</p>
+  ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
+  ${S.info?`<div class="okmsg" role="status">${esc(S.info)}</div>`:''}
+  <label class="f">${t('email')}<input class="input" id="rem" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(S.authEmail||'')}" required></label>
+  <button class="btn block" type="submit">${tx('Отправить ссылку','Сілтемені жіберу')}</button>
+  <button type="button" class="link" data-a="tologin">← ${tx('Вернуться ко входу','Кіруге оралу')}</button>
+ </form>`;
+}
+async function doReset(){
+ const em=document.getElementById('rem').value.replace(/[\s\u00A0\u200B-\u200D\u2060\uFEFF]/g,'').replace(/,/g,'.').toLowerCase();
+ S.authEmail=em; S.err=''; S.info='';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ S.err=t('errEmail')+(em?(' — «'+em+'»'):''); return render(); }
+ const fb=await fbReady();
+ if(!fb){ S.err=tx('Нет связи с базой. Проверь интернет и попробуй ещё раз.','Базамен байланыс жоқ. Интернетті тексеріп, қайталап көр.'); return render(); }
+ try{ await fb.resetPassword(em); S.info=tx('Готово! Если аккаунт с этой почтой есть, на неё пришло письмо со ссылкой. Проверь и папку «Спам». После смены пароля войди с новым паролем.','Дайын! Осы поштамен аккаунт болса, сілтемесі бар хат келді. «Спам» бумасын да тексер. Құпиясөзді ауыстырған соң жаңасымен кір.'); }
+ catch(e){ const c=e&&e.code; S.err = c==='auth/too-many-requests' ? tx('Слишком много попыток. Подожди пару минут.','Тым көп әрекет. Бірнеше минут күт.') : c==='auth/invalid-email' ? t('errEmail') : tx('Не получилось отправить письмо: ','Хат жіберілмеді: ')+(c||e); }
+ render();
+}
+
 async function doAuth(){
  // Чистим адрес: пробелы и невидимые символы от клавиатуры/автозаполнения, запятая вместо точки.
  const raw=document.getElementById('em').value;
  const em=raw.replace(/[\s\u00A0\u200B-\u200D\u2060\uFEFF]/g,'').replace(/,/g,'.').toLowerCase(), pw=document.getElementById('pw').value;
  const reg=S.authMode==='register';
  S.authEmail=em;
+ if(reg && !readConsent()){ S.err=consentErr(); return softErr('authForm'); }
  if(/[\u0400-\u04FF]/.test(em)){ S.err=(LANG==='kk'?'Поштада орыс/қазақ әріптері бар. Пернетақтаны ағылшын тіліне ауыстырып, қайта енгізіңіз: ':'В почте есть русские буквы. Переключи клавиатуру на английский и введи заново: ')+em; return render(); }
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ S.err=t('errEmail')+(em?(' — «'+em+'»'):''); return render(); }
  if(pw.length<6){ S.err=t('errPass'); return render(); }
@@ -1392,12 +1524,14 @@ async function doAuth(){
   S.u=store.get('tandau.user.'+S.uid)||freshUser(em);
  }
  ev(reg?'signup':'login');
+ if(reg && !S.u.consent){ S.u.consent=newConsent(); }
+ saveU();
  store.set('tandau.session',S.uid); S.scene=null; S.ai=null; S.draft=null; S.entRun=null; S.cmp=[];
  S.stack=[]; S.err=''; S.screen = S.u.profile ? 'home' : 'onboard'; S.p={}; render(); window.scrollTo(0,0);
 }
 
 function vOnboard(){
- const p=S.u.profile||{first:'',last:'',grade:null,interests:[],subjects:[],city:''}; const editing=!!S.u.profile;
+ const p=S.u.profile||{first:'',last:'',grade:null,gender:'',age:'',interests:[],subjects:[],city:''}; const editing=!!S.u.profile && S.u.profile.age!=null && !!S.u.profile.gender;
  S.draft = S.draft || JSON.parse(JSON.stringify(p));
  const d=S.draft;
  return `${editing?topbar(t('aboutMe')):`<div class="top"><h1>${t('aboutMe')}</h1>${langSw()}</div>`}
@@ -1408,6 +1542,10 @@ function vOnboard(){
    <label class="f">${t('last')}<input class="input" id="ln" value="${esc(d.last)}" autocomplete="family-name"></label>
    <div class="f" style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px">${t('grade')}
     <div class="chips">${[9,10,11].map(g=>`<button type="button" class="chip" data-a="dg:${g}" aria-pressed="${d.grade===g}">${g}</button>`).join('')}</div></div>
+   <div class="f" style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px">${tx('Пол','Жынысы')}
+    <div class="chips">${[['m',tx('Мужской','Ер')],['f',tx('Женский','Әйел')],['-',tx('Не указывать','Көрсетпеймін')]].map(([k,l])=>`<button type="button" class="chip" data-a="dgn:${k}" aria-pressed="${d.gender===k}">${l}</button>`).join('')}</div></div>
+   <label class="f">${tx('Возраст (полных лет)','Жасы (толық жыл)')}<input class="input" id="ag" type="number" inputmode="numeric" min="10" max="30" value="${esc(d.age==null?'':d.age)}"></label>
+   ${editing && p.joinGrade ? `<p class="small muted" style="margin:0">${tx('Пришёл(ла) в Tandau в','Tandau-ға келген сыныбы:')} ${p.joinGrade} ${tx('классе','сынып')}</p>`:''}
   </div>
   <div class="card stack"><div class="eyebrow">${t('interests')}</div>
    <div class="chips">${Object.keys(DOMAINS).map(k=>`<button type="button" class="chip" data-a="di:${k}" aria-pressed="${d.interests.includes(k)}">${esc(L(DOMAINS[k]))}</button>`).join('')}</div></div>
@@ -1417,7 +1555,7 @@ function vOnboard(){
   <button class="btn block" type="submit">${editing?t('save'):t('next')}</button>
  </form>`;
 }
-function syncDraftInputs(){ const d=S.draft; if(!d) return; const fn=document.getElementById('fn'); if(fn){ d.first=fn.value; d.last=document.getElementById('ln').value; d.city=document.getElementById('ct').value; } }
+function syncDraftInputs(){ const d=S.draft; if(!d) return; const fn=document.getElementById('fn'); if(fn){ d.first=fn.value; d.last=document.getElementById('ln').value; d.city=document.getElementById('ct').value; const ag=document.getElementById('ag'); if(ag) d.age=ag.value; } }
 
 function vHome(){
  const u=S.u, pr=u.profile, g=guideNow(u), chs=chapters(u), s=ST(), fc=featherCount(u), recs=recommend(u).slice(0,3);
@@ -1682,8 +1820,9 @@ function historyBlock(bank){
 function vProfile(){
  const u=S.u, p=u.profile, ch=u.chosen&&PROF[u.chosen];
  return `${topbar(t('profile'),false)}<div class="stack">
-  <div class="card stack"><div class="row"><span class="pico" style="--c1:#f59e0b;--c2:#ea580c;width:56px;height:56px;border-radius:50%" aria-hidden="true"><svg viewBox="0 0 24 24">${USER_SVG}</svg></span><div class="grow"><div class="h2">${esc(p.first+' '+p.last)}</div><div class="small muted">${p.grade} ${LANG==='kk'?'сынып':'класс'} · ${esc(p.city||t('cityAll'))} · ${esc(u.email)}</div></div></div>
+  <div class="card stack"><div class="row"><span class="pico" style="--c1:#f59e0b;--c2:#ea580c;width:56px;height:56px;border-radius:50%" aria-hidden="true"><svg viewBox="0 0 24 24">${USER_SVG}</svg></span><div class="grow"><div class="h2">${esc(p.first+' '+p.last)}</div><div class="small muted">${p.grade} ${LANG==='kk'?'сынып':'класс'}${p.age?' · '+p.age+' '+tx('лет','жас'):''} · ${esc(p.city||t('cityAll'))} · ${esc(u.email)}</div></div></div>
    <button class="btn ghost" data-a="editprof">${t('edit')}</button></div>
+  ${vPortrait(u)}
   <div class="card stack"><div class="eyebrow">${t('chosen')}</div>${ch?`<button class="li" style="padding:0" data-a="prof:${ch.id}"><b class="grow">${esc(L(ch.name))}</b><span class="muted">›</span></button>`:`<p class="muted" style="margin:0">${t('none')}</p>`}
    <label class="f">${t('pairPick')}<select class="input" id="pairSel"><option value="">${t('none')}</option>${PAIRS.map(x=>`<option value="${esc(pairKey(x))}" ${u.pair&&pairKey(u.pair)===pairKey(x)?'selected':''}>${esc(pairName(x))}</option>`).join('')}</select></label></div>
   <div class="card stack"><div class="eyebrow">${t('testResults')}</div>
@@ -1827,14 +1966,16 @@ const ROOT_OF={home:'home',tests:'tests',run:'tests',result:'tests',entrun:'test
 function render(){
  document.documentElement.lang = LANG==='kk'?'kk':'ru';
  const app=document.getElementById('app'), chrome=document.getElementById('chrome');
- const V={auth:vAuth,onboard:vOnboard,home:vHome,tests:vTests,run:vRun,result:vResult,recs:vRecs,profs:vProfs,prof:vProf,compare:vCompare,unis:vUnis,uni:vUni,entrun:vEntRun,profile:vProfile,ai:vAI};
+ const V={auth:vAuth,consent:vConsent,onboard:vOnboard,home:vHome,tests:vTests,run:vRun,result:vResult,recs:vRecs,profs:vProfs,prof:vProf,compare:vCompare,unis:vUnis,uni:vUni,entrun:vEntRun,profile:vProfile,ai:vAI};
  if(!S.u && S.screen!=='auth') S.screen='auth';
+ if(S.u && !S.u.consent && S.screen!=='auth') S.screen='consent';
+ else if(S.u && S.u.profile && (S.u.profile.age==null || !S.u.profile.gender) && !['auth','consent','onboard'].includes(S.screen)) { S.screen='onboard'; S.p={}; }
  if(S.screen!==S.evScreen){ S.evScreen=S.screen; ev('screen', S.screen); }
  const key = S.screen+'|'+JSON.stringify(S.p)+'|'+(S.entRun&&S.entRun.finished?'f':'')+'|'+LANG;
  const fresh = key!==S.lastKey; S.lastKey=key;
  document.body.classList.toggle('fresh', fresh);
  app.innerHTML=(V[S.screen]||vHome)();
- const showNav = S.u && S.u.profile && !['auth','onboard','ai','run','entrun'].includes(S.screen);
+ const showNav = S.u && S.u.profile && !['auth','consent','onboard','ai','run','entrun'].includes(S.screen);
  const cur=ROOT_OF[S.screen];
  const hadScene=!!S.scene; checkStory();
  chrome.innerHTML = (showNav ? `<nav class="nav" aria-label="Разделы">${NAV.map(([k,l])=>`<button data-a="tab:${k}" ${cur===k?'aria-current="page"':''}>${ICON[k]}<span>${t(l)}</span></button>`).join('')}</nav>
@@ -1848,9 +1989,13 @@ function render(){
 }
 function bindInputs(){
  const af=document.getElementById('authForm'); if(af) af.addEventListener('submit',e=>{e.preventDefault(); doAuth();});
+ const rf=document.getElementById('resetForm'); if(rf) rf.addEventListener('submit',e=>{e.preventDefault(); doReset();});
  const of=document.getElementById('onbForm'); if(of) of.addEventListener('submit',e=>{e.preventDefault(); syncDraftInputs(); const d=S.draft;
   if(!d.first.trim()||!d.last.trim()){ S.err=t('errName'); return render(); } if(!d.grade){ S.err=t('errGrade'); return render(); }
-  const wasNew=!S.u.profile; S.u.profile={...d, first:d.first.trim(), last:d.last.trim()}; S.draft=null; saveU(); if(wasNew) ev('onboard','g'+d.grade); if(wasNew){ S.stack=[]; S.screen='home'; S.p={}; render(); window.scrollTo(0,0); } else back(); });
+  if(!d.gender){ S.err=tx('Выбери пол (можно «Не указывать»).','Жынысыңды таңда («Көрсетпеймін» де болады).'); return render(); }
+  const age=parseInt(d.age,10); if(!(age>=10 && age<=30)){ S.err=tx('Укажи возраст числом от 10 до 30.','Жасыңды 10-нан 30-ға дейінгі санмен көрсет.'); return render(); }
+  const wasNew=!S.u.profile; const prev=S.u.profile||{};
+  S.u.profile={...d, first:d.first.trim(), last:d.last.trim(), age, joinGrade: prev.joinGrade || d.grade, joinedAt: prev.joinedAt || new Date().toISOString()}; S.draft=null; saveU(); if(wasNew) ev('onboard','g'+d.grade); if(wasNew){ S.stack=[]; S.screen='home'; S.p={}; render(); window.scrollTo(0,0); } else back(); });
  const pq=document.getElementById('profQ'); if(pq) pq.addEventListener('input',e=>{ S.filters.profQ=e.target.value; const pos=e.target.selectionStart; render(); const n=document.getElementById('profQ'); n.focus(); n.setSelectionRange(pos,pos); });
  const uq=document.getElementById('uniQ'); if(uq) uq.addEventListener('input',e=>{ S.filters.uniQ=e.target.value; const pos=e.target.selectionStart; render(); const n=document.getElementById('uniQ'); n.focus(); n.setSelectionRange(pos,pos); });
  [['fCity','uniCity'],['fProf','uniProf'],['fPair','uniPair']].forEach(([id,k])=>{ const el=document.getElementById(id); if(el) el.addEventListener('change',e=>{ S.filters[k]=e.target.value; render(); }); });
@@ -1868,8 +2013,12 @@ document.addEventListener('click', e=>{
  switch(cmd){
   case 'back': back(); break;
   case 'lang': LANG=arg; store.set('tandau.lang',LANG); syncDraftInputs(); if(S.scene){ const {kind,k,i}=S.scene; openScene(kind,k); S.scene.i=i; } render(); break;
-  case 'authmode': S.authMode=S.authMode==='register'?'login':'register'; S.err=''; render(); break;
+  case 'authmode': S.authMode=S.authMode==='register'?'login':'register'; S.err=''; S.info=''; render(); break;
   case 'dg': syncDraftInputs(); S.draft.grade=+arg; render(); break;
+  case 'dgn': syncDraftInputs(); S.draft.gender=arg; render(); break;
+  case 'forgot': { const e=document.getElementById('em'); if(e&&e.value) S.authEmail=e.value.trim().toLowerCase(); S.authMode='reset'; S.err=''; S.info=''; render(); break; }
+  case 'tologin': S.authMode='login'; S.err=''; S.info=''; render(); break;
+  case 'consentok': if(!readConsent()){ S.err=consentErr(); render(); break; } S.err=''; S.u.consent=newConsent(); saveU(); S.screen=S.u.profile?'home':'onboard'; S.p={}; render(); window.scrollTo(0,0); break;
   case 'di': case 'ds': { syncDraftInputs(); const key=cmd==='di'?'interests':'subjects', arr=S.draft[key]; const i=arr.indexOf(arg); i>=0?arr.splice(i,1):arr.push(arg); render(); break; }
   case 'tab': { if(arg.startsWith('tests:')){ tab('tests'); S.p={sub:'ent'}; render(); } else tab(arg); break; }
   case 'sub': S.p={sub:arg}; render(); break;
@@ -1910,7 +2059,7 @@ document.addEventListener('click', e=>{
   case 'hideinstall': store.set('tandau.installHidden',true); render(); break;
   case 'delacc': S.confirmDelete=true; render(); break;
   case 'delaccno': S.confirmDelete=false; render(); break;
-  case 'delaccyes': { const accs=store.get('tandau.accounts')||{}; delete accs[u.email]; store.set('tandau.accounts',accs); store.del('tandau.user.'+S.uid); }
+  case 'delaccyes': { if(window.TandauFB) window.TandauFB.deleteMe(); const accs=store.get('tandau.accounts')||{}; delete accs[u.email]; store.set('tandau.accounts',accs); store.del('tandau.user.'+S.uid); }
   // falls through to logout
   case 'logoutyes': if(window.TandauFB) window.TandauFB.signOut(); S.confirmDelete=false; S.scene=null; store.del('tandau.session'); S.uid=null; S.u=null; S.stack=[]; S.screen='auth'; S.authMode='login'; S.draft=null; S.entRun=null; S.cmp=[]; S.filters={profQ:'',profDom:'',uniCity:'',uniProf:'',uniPair:'',uniQ:''}; render(); break;
   case 'ai': go('ai'); scrollChat(); break;
@@ -1985,8 +2134,8 @@ function showIntro(){
 <script type="module">
 // Firebase — та же база, что и у приложения Tandau (проект tandau1).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 try {
   const app = initializeApp({
     apiKey: "AIzaSyDkGvLnNnZeuxrKA-6qli9asljchovVk7w",
@@ -2009,8 +2158,20 @@ try {
       if (c.user.emailVerified) setDoc(doc(db, 'users', c.user.uid), { emailVerified: true, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
       return c.user.uid;
     },
-    signOut(){ return signOut(auth).catch(() => {}); }
+    signOut(){ return signOut(auth).catch(() => {}); },
+    uid(){ return auth.currentUser ? auth.currentUser.uid : null; },
+    resetPassword(email){ return sendPasswordResetEmail(auth, email); },
+    async saveProfile(data){
+      const u = auth.currentUser; if (!u) return;
+      await setDoc(doc(db, 'users', u.uid), { ...data, uid: u.uid, updatedAt: serverTimestamp() }, { merge: true });
+    },
+    async deleteMe(){
+      const u = auth.currentUser; if (!u) return;
+      try { await deleteDoc(doc(db, 'users', u.uid)); } catch (e) { console.warn('delete doc', e); }
+      try { await deleteUser(u); } catch (e) { console.warn('delete user', e); }
+    }
   };
+  auth.onAuthStateChanged(u => { if (u && typeof fbSyncSoon === 'function') fbSyncSoon(); });
   window.dispatchEvent(new Event('tandau-fb-ready'));
 } catch (e) { console.warn('Firebase init', e); }
 </script>

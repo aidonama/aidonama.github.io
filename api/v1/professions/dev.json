@@ -1,0 +1,125 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "dev",
+    "name": {
+      "ru": "Разработчик ПО",
+      "kk": "Бағдарламалық жасақтама әзірлеушісі"
+    },
+    "aliases": [
+      "программист",
+      "разработчик",
+      "software engineer",
+      "developer",
+      "бағдарламашы"
+    ],
+    "domains": {
+      "it": 3,
+      "sci": 1,
+      "eng": 1
+    },
+    "strengths": [
+      "analytic",
+      "precision",
+      "creative"
+    ],
+    "entSubjects": [
+      "Математика",
+      "Информатика"
+    ],
+    "schoolSubjects": [
+      "Математика",
+      "Информатика",
+      "Физика"
+    ],
+    "description": "Создаёт приложения, сайты, игры и сервисы: от идеи и архитектуры до кода, тестов и выпуска обновлений.",
+    "duties": [
+      "Писать и проверять код",
+      "Проектировать архитектуру приложений",
+      "Исправлять ошибки и ускорять программы",
+      "Работать в команде с дизайнерами и аналитиками"
+    ],
+    "skills": [
+      "Алгоритмическое мышление",
+      "Языки программирования (Python, Kotlin, JavaScript)",
+      "Английский для документации",
+      "Работа в команде"
+    ],
+    "programs": [
+      "Программная инженерия",
+      "Информационные системы",
+      "Computer Science"
+    ],
+    "jobs": [
+      "IT-компании и стартапы",
+      "Банки и финтех",
+      "Госсектор (электронное правительство)",
+      "Фриланс и удалённая работа"
+    ],
+    "growth": "Junior → Middle → Senior → Tech Lead или архитектор. Можно уйти в управление продуктом или основать стартап.",
+    "universities": [
+      {
+        "id": "nu",
+        "name": "Назарбаев Университет",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/nu.json"
+      },
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "aitu",
+        "name": "Astana IT University",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/aitu.json"
+      },
+      {
+        "id": "katu",
+        "name": "Казахский агротехнический исследовательский университет им. С. Сейфуллина",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/katu.json"
+      },
+      {
+        "id": "kaznu",
+        "name": "КазНУ им. аль-Фараби",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+      },
+      {
+        "id": "kbtu",
+        "name": "Казахстанско-Британский технический университет",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+      },
+      {
+        "id": "satbayev",
+        "name": "Satbayev University",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/satbayev.json"
+      },
+      {
+        "id": "sdu",
+        "name": "SDU University",
+        "city": "Каскелен",
+        "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+      },
+      {
+        "id": "buketov",
+        "name": "Карагандинский университет им. Е.А. Букетова",
+        "city": "Караганда",
+        "url": "https://aidonama.github.io/api/v1/universities/buketov.json"
+      },
+      {
+        "id": "auezov",
+        "name": "ЮКУ им. М. Ауэзова",
+        "city": "Шымкент",
+        "url": "https://aidonama.github.io/api/v1/universities/auezov.json"
+      }
+    ]
+  }
+}

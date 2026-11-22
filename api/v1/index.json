@@ -1,0 +1,18 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "docs": "https://aidonama.github.io/api.html",
+  "endpoints": {
+    "domains": "https://aidonama.github.io/api/v1/domains.json",
+    "professions": "https://aidonama.github.io/api/v1/professions.json",
+    "profession": "https://aidonama.github.io/api/v1/professions/{id}.json",
+    "universities": "https://aidonama.github.io/api/v1/universities.json",
+    "university": "https://aidonama.github.io/api/v1/universities/{id}.json",
+    "entSubjects": "https://aidonama.github.io/api/v1/ent-subjects.json",
+    "tests": "https://aidonama.github.io/api/v1/tests.json",
+    "test": "https://aidonama.github.io/api/v1/tests/{id}.json",
+    "me": "GET https://firestore.googleapis.com/v1/projects/tandau1-94fc9/databases/(default)/documents/users/{uid}  (Authorization: Bearer <Firebase ID token>)",
+    "users": "GET https://firestore.googleapis.com/v1/projects/tandau1-94fc9/databases/(default)/documents/users  (только администратор)"
+  }
+}

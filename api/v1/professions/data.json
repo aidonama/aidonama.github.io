@@ -1,0 +1,111 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "data",
+    "name": {
+      "ru": "Аналитик данных",
+      "kk": "Деректер талдаушысы"
+    },
+    "aliases": [
+      "аналитик данных",
+      "data analyst",
+      "дата аналитик",
+      "data science"
+    ],
+    "domains": {
+      "it": 2,
+      "sci": 2,
+      "biz": 1
+    },
+    "strengths": [
+      "analytic",
+      "precision",
+      "communic"
+    ],
+    "entSubjects": [
+      "Математика",
+      "Информатика"
+    ],
+    "schoolSubjects": [
+      "Математика",
+      "Информатика"
+    ],
+    "description": "Находит в данных ответы на вопросы бизнеса и науки: собирает, чистит, анализирует и показывает выводы в графиках.",
+    "duties": [
+      "Собирать и очищать данные",
+      "Писать запросы SQL и скрипты на Python",
+      "Строить отчёты и дашборды",
+      "Объяснять выводы руководителям"
+    ],
+    "skills": [
+      "Статистика и теория вероятностей",
+      "SQL, Python, Excel",
+      "Визуализация данных",
+      "Умение объяснять сложное простыми словами"
+    ],
+    "programs": [
+      "Математика и анализ данных",
+      "Информационные системы",
+      "Статистика"
+    ],
+    "jobs": [
+      "Банки и телеком",
+      "Ритейл и маркетплейсы",
+      "Госорганы и аналитические центры",
+      "Исследовательские лаборатории"
+    ],
+    "growth": "Аналитик → старший аналитик → Data Scientist или руководитель аналитики.",
+    "universities": [
+      {
+        "id": "nu",
+        "name": "Назарбаев Университет",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/nu.json"
+      },
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "aitu",
+        "name": "Astana IT University",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/aitu.json"
+      },
+      {
+        "id": "kaznu",
+        "name": "КазНУ им. аль-Фараби",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznu.json"
+      },
+      {
+        "id": "kbtu",
+        "name": "Казахстанско-Британский технический университет",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+      },
+      {
+        "id": "satbayev",
+        "name": "Satbayev University",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/satbayev.json"
+      },
+      {
+        "id": "narxoz",
+        "name": "Университет Нархоз",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/narxoz.json"
+      },
+      {
+        "id": "sdu",
+        "name": "SDU University",
+        "city": "Каскелен",
+        "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+      }
+    ]
+  }
+}

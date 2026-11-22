@@ -1,0 +1,21 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "kbtu",
+    "name": "Казахстанско-Британский технический университет",
+    "city": "Алматы",
+    "site": "kbtu.edu.kz",
+    "professions": [
+      "dev",
+      "data",
+      "sec",
+      "energy",
+      "econ",
+      "mgmt"
+    ],
+    "admission": "Поступление по результатам ЕНТ.",
+    "grants": "Государственные гранты и собственные скидки вуза."
+  }
+}

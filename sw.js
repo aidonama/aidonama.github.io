@@ -1,5 +1,5 @@
 // Tandau: работа без интернета после первого открытия.
-const CACHE = 'tandau-v19';
+const CACHE = 'tandau-v-2026-11-23';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -10,8 +10,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // Страница: сначала сеть (чтобы получать обновления), без сети — из кэша.
   if (req.mode === 'navigate') {
-    // Страница статистики не кэшируется и не подменяет главную.
-    if (new URL(req.url).pathname.endsWith('/stats.html')) return;
+    // Кэшируем только главную. Остальные страницы (админка, соглашение, API, статистика) — просто из сети.
+    const path = new URL(req.url).pathname;
+    if (!(path === '/' || path.endsWith('/index.html'))) return;
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
       .catch(() => caches.match('./index.html')));
     return;

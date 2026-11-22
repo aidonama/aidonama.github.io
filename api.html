@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandau — REST API</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#F2F4FA;--surface:#fff;--ink:#141B3A;--muted:#5A6386;--line:#DCE1EE;--sky:#0A86AE;--sky-soft:#DDF0F7;--gold-soft:#FBEFD6;--green:#1F7A4D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+h1{font:700 28px/1.2 Unbounded,system-ui,sans-serif;margin:6px 0}
+h2{font:600 18px/1.3 Unbounded,system-ui,sans-serif;margin:34px 0 10px}
+.muted{color:var(--muted)}
+.ep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.ep .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.m{font:600 12px/1 "JetBrains Mono",monospace;padding:5px 8px;border-radius:7px;background:#e7f7ee;color:var(--green)}
+.m.auth{background:var(--gold-soft);color:#8a5a00}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.path{font-weight:600;word-break:break-all}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;overflow:auto;max-height:320px;white-space:pre-wrap}
+button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:6px 12px;background:var(--sky);color:#fff;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+a{color:var(--sky)}
+</style>
+</head>
+<body>
+<main>
+<a href="./">← Tandau</a>
+<h1>Tandau REST API · v1</h1>
+<p class="muted">Открытый API со справочниками Tandau и защищённые эндпоинты для данных пользователей. Ответы в JSON (UTF-8), доступ из браузера разрешён (CORS).</p>
+
+<h2>Базовые адреса</h2>
+<table>
+<tr><th>Что</th><th>Адрес</th><th>Доступ</th></tr>
+<tr><td>Справочники</td><td><code>https://aidonama.github.io/api/v1</code></td><td>открыт всем</td></tr>
+<tr><td>Пользователи</td><td><code>https://firestore.googleapis.com/v1/projects/tandau1-94fc9/databases/(default)/documents</code></td><td>по токену Firebase</td></tr>
+<tr><td>Статистика посещений</td><td><code>https://tandauu-ai.aidonama05.workers.dev</code></td><td>по паролю STATS_KEY</td></tr>
+</table>
+
+<h2>Справочники (GET, без авторизации)</h2>
+<div id="public"></div>
+
+<h2>Пользователи (нужен токен)</h2>
+<p>Токен — это Firebase ID token пользователя. Его выдаёт Firebase после входа; в <a href="admin.html">админке</a> есть кнопка «Скопировать API-токен» (действует 1 час). Передавай его в заголовке <code>Authorization: Bearer &lt;токен&gt;</code>. Права проверяет база: пользователь видит только себя, администратор — всех.</p>
+<div class="ep"><div class="line"><span class="m auth">GET</span><span class="path">/users/{uid}</span></div><p class="muted" style="margin:6px 0 0">Свой профиль и портрет обучающегося. Администратор может читать любой.</p></div>
+<div class="ep"><div class="line"><span class="m auth">GET</span><span class="path">/users?pageSize=100</span></div><p class="muted" style="margin:6px 0 0">Список пользователей — только для администратора.</p></div>
+<div class="ep"><div class="line"><span class="m auth">PATCH</span><span class="path">/users/{uid}?updateMask.fieldPaths=city</span></div><p class="muted" style="margin:6px 0 0">Изменить свои поля (только владелец аккаунта).</p></div>
+<div class="ep"><div class="line"><span class="m auth">GET</span><span class="path">/users/{uid}/test_results</span></div><p class="muted" style="margin:6px 0 0">Результаты тестов из приложения.</p></div>
+<p>Пример:</p>
+<pre>curl -H "Authorization: Bearer $TOKEN" \
+  "https://firestore.googleapis.com/v1/projects/tandau1-94fc9/databases/(default)/documents/users/$UID"</pre>
+<p>Получить токен по почте и паролю (Firebase Auth REST):</p>
+<pre>curl -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyDkGvLnNnZeuxrKA-6qli9asljchovVk7w" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@gmail.com","password":"••••••","returnSecureToken":true}'
+# в ответе: idToken (это и есть TOKEN) и localId (это UID)</pre>
+<p>Сброс пароля:</p>
+<pre>curl -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=AIzaSyDkGvLnNnZeuxrKA-6qli9asljchovVk7w" \
+  -H "Content-Type: application/json" -d '{"requestType":"PASSWORD_RESET","email":"user@gmail.com"}'</pre>
+
+<h2>Статистика посещений</h2>
+<div class="ep"><div class="line"><span class="m auth">GET</span><span class="path">/stats?days=30</span></div><p class="muted" style="margin:6px 0 0">Заголовок <code>X-Stats-Key</code>. Сводка: сколько людей, откуда, города, устройства.</p></div>
+<div class="ep"><div class="line"><span class="m">POST</span><span class="path">/track</span></div><p class="muted" style="margin:6px 0 0">Сайт сообщает о заходе (без личных данных).</p></div>
+
+<h2>Поля портрета обучающегося</h2>
+<table>
+<tr><td><code>gender</code></td><td>m / f / - (не указан)</td></tr>
+<tr><td><code>age</code></td><td>возраст, полных лет</td></tr>
+<tr><td><code>grade</code>, <code>joinGrade</code></td><td>класс сейчас и класс, в котором пользователь пришёл в Tandau</td></tr>
+<tr><td><code>portrait.domains</code></td><td>3 ведущих направления с процентами</td></tr>
+<tr><td><code>portrait.type</code></td><td>стиль работы (по модели MBTI), например ISFJ</td></tr>
+<tr><td><code>portrait.strengths</code></td><td>3 сильные стороны</td></tr>
+<tr><td><code>portrait.recommended</code></td><td>3 подходящие профессии с процентом совпадения</td></tr>
+<tr><td><code>portrait.stage</code></td><td>explore → define → chosen → prepare</td></tr>
+<tr><td><code>portrait.entReadiness</code></td><td>готовность к ЕНТ, %</td></tr>
+<tr><td><code>portrait.summary</code></td><td>текстовое описание портрета</td></tr>
+<tr><td><code>consent</code></td><td>согласие с соглашением: версия и дата</td></tr>
+</table>
+</main>
+<script>
+const BASE='https://aidonama.github.io/api/v1';
+const EPS=[
+ ['/index.json','Список всех эндпоинтов'],
+ ['/professions.json','Все профессии (кратко)'],
+ ['/professions/dev.json','Одна профессия: описание, предметы ЕНТ, навыки, где учиться'],
+ ['/universities.json','Вузы'],
+ ['/universities/kaznu.json','Один вуз: город, сайт, приём, гранты, профессии'],
+ ['/domains.json','Направления (IT, медицина, спорт…)'],
+ ['/ent-subjects.json','Предметы ЕНТ (обязательные и профильные)'],
+ ['/tests.json','Тесты профориентации'],
+ ['/tests/personality.json','Вопросы одного теста'],
+];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('public').innerHTML=EPS.map(([p,d],i)=>`<div class="ep"><div class="line"><span class="m">GET</span><span class="path">${p}</span><button data-i="${i}">Попробовать</button></div><p class="muted" style="margin:6px 0 0">${d}</p><pre id="out${i}" hidden></pre></div>`).join('');
+document.getElementById('public').addEventListener('click',async e=>{
+ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i, out=document.getElementById('out'+i);
+ out.hidden=false; out.textContent='Загрузка…';
+ try{ const r=await fetch('api/v1'+EPS[i][0]); const j=await r.json(); out.textContent=`HTTP ${r.status}\n`+JSON.stringify(j,null,2).slice(0,4000); }
+ catch(err){ out.textContent='Ошибка: '+err; }
+});
+</script>
+</body>
+</html>

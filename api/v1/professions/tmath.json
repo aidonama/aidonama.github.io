@@ -1,0 +1,90 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "tmath",
+    "name": {
+      "ru": "Учитель математики",
+      "kk": "Математика мұғалімі"
+    },
+    "aliases": [
+      "учитель математики",
+      "педагог",
+      "учитель",
+      "мұғалім"
+    ],
+    "domains": {
+      "edu": 3,
+      "sci": 1
+    },
+    "strengths": [
+      "communic",
+      "empathy",
+      "analytic"
+    ],
+    "entSubjects": [
+      "Математика",
+      "Физика"
+    ],
+    "schoolSubjects": [
+      "Математика",
+      "Физика"
+    ],
+    "description": "Учит школьников мыслить логически и решать задачи, помогает им готовиться к экзаменам.",
+    "duties": [
+      "Вести уроки",
+      "Готовить задания и проверять работы",
+      "Готовить учеников к ЕНТ и олимпиадам",
+      "Общаться с родителями"
+    ],
+    "skills": [
+      "Глубокое знание математики",
+      "Умение объяснять",
+      "Терпение",
+      "Организованность"
+    ],
+    "programs": [
+      "Подготовка учителей математики"
+    ],
+    "jobs": [
+      "Школы и лицеи",
+      "Образовательные центры",
+      "Онлайн-школы",
+      "Репетиторство"
+    ],
+    "growth": "Учитель → учитель-исследователь или эксперт → завуч, директор, автор курсов.",
+    "universities": [
+      {
+        "id": "enu",
+        "name": "ЕНУ им. Л.Н. Гумилёва",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/enu.json"
+      },
+      {
+        "id": "kaznpu",
+        "name": "КазНПУ им. Абая",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kaznpu.json"
+      },
+      {
+        "id": "sdu",
+        "name": "SDU University",
+        "city": "Каскелен",
+        "url": "https://aidonama.github.io/api/v1/universities/sdu.json"
+      },
+      {
+        "id": "buketov",
+        "name": "Карагандинский университет им. Е.А. Букетова",
+        "city": "Караганда",
+        "url": "https://aidonama.github.io/api/v1/universities/buketov.json"
+      },
+      {
+        "id": "auezov",
+        "name": "ЮКУ им. М. Ауэзова",
+        "city": "Шымкент",
+        "url": "https://aidonama.github.io/api/v1/universities/auezov.json"
+      }
+    ]
+  }
+}

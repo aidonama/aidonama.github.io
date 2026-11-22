@@ -1,0 +1,88 @@
+{
+  "api": "Tandau REST API",
+  "version": "v1",
+  "generatedAt": "2026-11-22T19:21:16.263Z",
+  "item": {
+    "id": "energy",
+    "name": {
+      "ru": "Инженер-энергетик",
+      "kk": "Энергетик инженер"
+    },
+    "aliases": [
+      "энергетик",
+      "энергетика"
+    ],
+    "domains": {
+      "eng": 3,
+      "sci": 2
+    },
+    "strengths": [
+      "analytic",
+      "precision"
+    ],
+    "entSubjects": [
+      "Математика",
+      "Физика"
+    ],
+    "schoolSubjects": [
+      "Физика",
+      "Математика"
+    ],
+    "description": "Обеспечивает выработку и передачу электроэнергии, работает с солнечными и ветровыми станциями.",
+    "duties": [
+      "Обслуживать энергосистемы",
+      "Проектировать сети",
+      "Повышать энергоэффективность",
+      "Внедрять возобновляемую энергетику"
+    ],
+    "skills": [
+      "Физика и электротехника",
+      "Технический английский",
+      "Ответственность за безопасность"
+    ],
+    "programs": [
+      "Электроэнергетика",
+      "Теплоэнергетика",
+      "Возобновляемые источники энергии"
+    ],
+    "jobs": [
+      "Энергокомпании",
+      "Промышленные предприятия",
+      "Нефтегазовый сектор",
+      "Проекты ВИЭ"
+    ],
+    "growth": "Инженер → ведущий инженер → главный энергетик предприятия.",
+    "universities": [
+      {
+        "id": "nu",
+        "name": "Назарбаев Университет",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/nu.json"
+      },
+      {
+        "id": "katu",
+        "name": "Казахский агротехнический исследовательский университет им. С. Сейфуллина",
+        "city": "Астана",
+        "url": "https://aidonama.github.io/api/v1/universities/katu.json"
+      },
+      {
+        "id": "kbtu",
+        "name": "Казахстанско-Британский технический университет",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/kbtu.json"
+      },
+      {
+        "id": "satbayev",
+        "name": "Satbayev University",
+        "city": "Алматы",
+        "url": "https://aidonama.github.io/api/v1/universities/satbayev.json"
+      },
+      {
+        "id": "auezov",
+        "name": "ЮКУ им. М. Ауэзова",
+        "city": "Шымкент",
+        "url": "https://aidonama.github.io/api/v1/universities/auezov.json"
+      }
+    ]
+  }
+}
