@@ -769,6 +769,11 @@ const PROFS = [
   duties:["Консультировать по лекарствам","Контролировать качество препаратов","Работать на производстве лекарств","Вести учёт и хранение"],
   skills:["Химия","Точность","Ответственность","Коммуникация"], programs:["Фармация","Технология фармацевтического производства"], jobs:["Аптеки","Фармзаводы","Лаборатории контроля качества","Дистрибьюторы"],
   growth:"Фармацевт → заведующий аптекой или технолог производства → управление качеством."},
+ {id:'vet', name:{ru:"Ветеринарный врач",kk:"Ветеринар дәрігер"}, aliases:["ветеринар","ветврач","ветеринария","мал дәрігері"], w:{med:2,sci:2}, st:['empathy','precision','analytic'], ent:["Биология","Химия"], sch:["Биология","Химия"],
+  desc:"Лечит и спасает животных — от домашних кошек и собак до лошадей и скота на фермах, следит за безопасностью продуктов.",
+  duties:["Осматривать и лечить животных","Делать прививки и операции","Контролировать здоровье скота на фермах","Проверять безопасность мяса и молока"],
+  skills:["Биология","Эмпатия","Точность","Спокойствие в стрессе"], programs:["Ветеринарная медицина","Ветеринарная санитария"], jobs:["Ветклиники","Фермы и агрохолдинги","Ветеринарный контроль","Зоопарки"],
+  growth:"Ветврач → узкий специалист (хирург, кардиолог) или главный ветврач хозяйства → своя клиника."},
  {id:'civil', name:{ru:"Инженер-строитель",kk:"Құрылыс инженері"}, aliases:["строитель","инженер-строитель","инженер строитель"], w:{eng:3,sci:1}, st:['precision','analytic','leader'], ent:["Математика","Физика"], sch:["Математика","Физика"],
   desc:"Проектирует и строит дома, мосты и дороги, следит за прочностью и безопасностью конструкций.",
   duties:["Рассчитывать конструкции","Читать и создавать чертежи","Руководить работами на объекте","Контролировать качество и сроки"],
@@ -871,7 +876,7 @@ const UNIS = [
  {id:'enu', name:"ЕНУ им. Л.Н. Гумилёва", city:"Астана", site:"enu.kz", profs:['dev','data','sec','civil','econ','lawyer','tmath','tkaz','eco','journ','transl','mgmt','arch'], adm:"Поступление по результатам ЕНТ; на творческие программы — творческие экзамены.", grant:"Государственные образовательные гранты по результатам ЕНТ."},
  {id:'aitu', name:"Astana IT University", city:"Астана", site:"astanait.edu.kz", profs:['dev','data','sec','ux','mkt','mgmt'], adm:"Поступление по результатам ЕНТ (IT-программы: математика и информатика).", grant:"Государственные гранты по результатам ЕНТ."},
  {id:'amu', name:"Медицинский университет Астана", city:"Астана", site:"amu.kz", profs:['doc','pharm','sportmed'], adm:"ЕНТ (биология и химия) и специальные требования для медицинских программ.", grant:"Государственные гранты, в том числе целевые."},
- {id:'katu', name:"Казахский агротехнический исследовательский университет им. С. Сейфуллина", city:"Астана", site:"kazatu.edu.kz", profs:['eco','civil','energy','econ','dev'], adm:"Поступление по результатам ЕНТ.", grant:"Государственные гранты по результатам ЕНТ."},
+ {id:'katu', name:"Казахский агротехнический исследовательский университет им. С. Сейфуллина", city:"Астана", site:"kazatu.edu.kz", profs:['eco','civil','energy','econ','dev','vet'], adm:"Поступление по результатам ЕНТ.", grant:"Государственные гранты по результатам ЕНТ."},
  {id:'kaznu', name:"КазНУ им. аль-Фараби", city:"Алматы", site:"kaznu.kz", profs:['dev','data','sec','econ','mkt','mgmt','lawyer','eco','journ','transl','tkaz','pharm'], adm:"Поступление по результатам ЕНТ; на творческие программы — творческие экзамены.", grant:"Государственные гранты по результатам ЕНТ."},
  {id:'kbtu', name:"Казахстанско-Британский технический университет", city:"Алматы", site:"kbtu.edu.kz", profs:['dev','data','sec','energy','econ','mgmt'], adm:"Поступление по результатам ЕНТ.", grant:"Государственные гранты и собственные скидки вуза."},
  {id:'satbayev', name:"Satbayev University", city:"Алматы", site:"satbayev.university", profs:['civil','energy','arch','dev','data','sec'], adm:"Поступление по результатам ЕНТ; на архитектуру — творческий экзамен.", grant:"Государственные гранты по результатам ЕНТ."},
@@ -993,6 +998,7 @@ const bankName = id => LANG==='kk' ? ENT[id].kk : ENT[id].name;
 
 /* ========================== ИКОНКИ ПРОФЕССИЙ ========================== */
 const PICO = {
+ vet:'<ellipse cx="12" cy="16" rx="4.2" ry="3.4"/><circle class="pa-dot" cx="6.5" cy="10.5" r="1.8"/><circle class="pa-dot d2" cx="10" cy="7" r="1.8"/><circle class="pa-dot d3" cx="14" cy="7" r="1.8"/><circle class="pa-dot" cx="17.5" cy="10.5" r="1.8"/>',
  dev:'<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path class="pa-blink" d="M13.5 6l-3 12"/>',
  data:'<path d="M4 20h16"/><rect class="pa-bar" x="5" y="11" width="3" height="7" rx="1"/><rect class="pa-bar d2" x="10.5" y="7" width="3" height="11" rx="1"/><rect class="pa-bar d3" x="16" y="4" width="3" height="14" rx="1"/>',
  sec:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path class="pa-lock" d="M10 11V9.5a2 2 0 0 1 4 0V11"/>',
@@ -1075,6 +1081,7 @@ function fbSync(){
  const fb=window.TandauFB, u=S.u; if(!fb || !u || !fb.uid()) return;
  const pr=u.profile||{};
  const data={ email:u.email, consent:u.consent||null, lastSeenWebAt:new Date().toISOString() };
+ if(u.isTest) data.isTest=true; // тестовый бот (по разрешению преподавателя) — помечен, чтобы отделять от реальных учеников
  if(u.profile){ Object.assign(data,{ name:(pr.first+' '+pr.last).trim(), firstName:pr.first, lastName:pr.last, gender:pr.gender||null, age:pr.age!=null&&pr.age!==''?+pr.age:null,
    grade:String(pr.grade||''), joinGrade:pr.joinGrade?String(pr.joinGrade):null, joinedAt:pr.joinedAt||null, city:pr.city||'', interests:pr.interests||[], subjects:pr.subjects||[] }); }
  if(u.profile){ try{ data.portrait=portrait(u); }catch(e){ console.warn('portrait',e); } }
@@ -1109,6 +1116,7 @@ function portrait(u){
    topics:topics.length, mastered:last?topics.filter(t=>!weak.includes(t)).length:0, weak, answered:xs.reduce((s,a)=>s+a.total,0), required:ENT_MAND.includes(b) };
  });
  o.favs=(u.favs||[]).slice(0,20);
+ o.unis=(u.savedUnis||[]).map(id=>UNI[id]&&UNI[id].name).filter(Boolean).slice(0,10);
  o.xp=u.xp||0; o.streak=streakOf(u); o.bestStreak=u.bestStreak||0; o.activeDays=(u.days||[]).length;
  o.stage = !o.testsDone ? 'explore' : !o.chosen ? 'define' : (o.entAttempts ? 'prepare' : 'chosen');
  const STAGE={explore:'Исследует себя',define:'Определяется с профессией',chosen:'Выбрал(а) профессию',prepare:'Готовится к ЕНТ'};

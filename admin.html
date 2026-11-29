@@ -106,6 +106,7 @@ pre{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;padding:12px;border-ra
    <select id="fGrade"><option value="">Все классы</option><option>9</option><option>10</option><option>11</option></select>
    <select id="fGender"><option value="">Любой пол</option><option value="f">Женский</option><option value="m">Мужской</option><option value="-">Не указан</option><option value="none">Нет данных</option></select>
    <select id="fPair"><option value="">Любой профиль ЕНТ</option></select>
+   <select id="fType"><option value="">Все: реальные + тестовые</option><option value="real">Только реальные</option><option value="test">Только тестовые 🤖</option></select>
    <select id="fSource"><option value="">Сайт и приложение</option><option value="web">Сайт</option><option value="app">Приложение</option></select>
    <button class="ghost" id="csv" type="button">Скачать CSV</button>
    <button class="ghost" id="reload" type="button">Обновить</button>
@@ -190,6 +191,8 @@ function norm(id, d){
     subjects: d.subjects || [],
     interests: d.interests || [],
     lastSeen: toDate(d.lastSeenWebAt) || toDate(d.updatedAt),
+    unis: p.unis || [],
+    isTest: !!d.isTest || /@(tandau\.test|example\.com)$/i.test(d.email||''),
     entStats: p.entStats || {}, entBanks: p.entBanks || [],
     xp: p.xp || 0, streak: p.streak || 0, bestStreak: p.bestStreak || 0, activeDays: p.activeDays || 0
   };
@@ -203,13 +206,14 @@ async function loadUsers(){
 }
 
 function filtered(){
-  const q=$('q').value.trim().toLowerCase(), g=$('fGrade').value, gen=$('fGender').value, src=$('fSource').value, pr=$('fPair').value;
+  const q=$('q').value.trim().toLowerCase(), g=$('fGrade').value, gen=$('fGender').value, src=$('fSource').value, pr=$('fPair').value, ty=$('fType').value;
   return USERS.filter(u =>
     (!q || [u.name,u.email,u.city].join(' ').toLowerCase().includes(q)) &&
     (!g || u.grade===g) &&
     (!gen || (gen==='none' ? !u.gender : u.gender===gen)) &&
     (!src || u.source===src) &&
-    (!pr || u.entPair===pr));
+    (!pr || u.entPair===pr) &&
+    (!ty || (ty==='test' ? u.isTest : !u.isTest)));
 }
 
 function countBy(list, f){ const m={}; list.forEach(u=>{ const k=f(u); if(k!=null&&k!=='') m[k]=(m[k]||0)+1; }); return m; }
@@ -282,11 +286,12 @@ function entSummary(u){
 }
 function renderAll(){
   const list = filtered();
-  const all = USERS;
+  const ty = $('fType').value;
+  const all = USERS.filter(u=>!ty || (ty==='test' ? u.isTest : !u.isTest)); // цифры и графики — по выбранному типу
   const ages = all.map(u=>+u.age).filter(a=>a>0);
   const week = Date.now()-7*864e5;
   $('kpis').innerHTML = [
-    ['Всего пользователей', all.length],
+    ['Всего пользователей', all.length + (all.some(u=>u.isTest) ? ` (реальных ${all.filter(u=>!u.isTest).length}, тестовых ${all.filter(u=>u.isTest).length})` : '')],
     ['Новых за 7 дней', all.filter(u=>u.created && u.created.getTime()>=week).length],
     ['С сайта / из приложения', `${all.filter(u=>u.source==='web').length} / ${all.filter(u=>u.source==='app').length}`],
     ['Средний возраст', ages.length ? (ages.reduce((a,b)=>a+b,0)/ages.length).toFixed(1) : '—'],
@@ -313,9 +318,10 @@ function renderAll(){
     bars('Любимые предметы', countMany(all,u=>u.subjects)) +
     bars('Отмеченные интересы', countMany(all,u=>u.interests), k=>DOM[k]||k) +
     bars('Этап', countBy(all,u=>u.stage)) +
-    bars('Город, где хотят учиться', countBy(all,u=>u.city));
+    bars('Город, где хотят учиться', countBy(all,u=>u.city)) +
+    bars('Вузы, которые сохранили', countMany(all,u=>u.unis));
   $('rows').innerHTML = list.map((u,i)=>`<tr class="u" data-i="${USERS.indexOf(u)}">
-    <td><b>${esc(u.name)}</b></td><td>${esc(u.email)}</td><td>${esc(GENDER[u.gender]||'—')}</td><td>${esc(u.age??'—')}</td>
+    <td><b>${esc(u.name)}</b>${u.isTest?' <span class="tag" title="Тестовый бот">🤖 тест</span>':''}</td><td>${esc(u.email)}</td><td>${esc(GENDER[u.gender]||'—')}</td><td>${esc(u.age??'—')}</td>
     <td>${esc(u.grade||'—')}</td><td>${esc(u.joinGrade||'—')}</td><td>${esc(u.city||'—')}</td>
     <td><span class="tag ${u.source}">${u.source==='web'?'сайт':'приложение'}</span></td>
     <td>${u.tests==null?'—':u.tests+'/3'}</td><td>${u.testsList.length?esc(u.testsList.map(k=>TESTS[k]||k).join(', ')):'—'}</td>
@@ -354,6 +360,7 @@ function openUser(u){
       <b>Выбрал(а):</b> ${esc((p.chosen&&p.chosen.name)||u.chosen||'—')}${p.entPair?' · ЕНТ: '+esc(pairLabel(p.entPair)):''}<br>
       <b>Пройденные тесты:</b> ${u.testsList.length?esc(u.testsList.map(k=>TESTS[k]||k).join(', ')):'—'}<br>
       <b>Пробный ЕНТ (лучший результат):</b> ${Object.keys(u.entBest).length?Object.entries(u.entBest).map(([b,v])=>esc(BANK[b]||b)+' '+v+'%').join(', '):'—'}<br>
+      <b>Вузы в избранном:</b> ${u.unis.length?esc(u.unis.join(', ')):'—'}<br>
       <b>Последний заход:</b> ${fmt(u.lastSeen)}</p>
    <div class="row"><button type="button" id="resetUser">Отправить ссылку для сброса пароля</button><span id="resetMsg"></span></div>
    <details style="margin-top:12px"><summary class="muted">Все поля документа (JSON)</summary><pre>${esc(JSON.stringify(u.raw,null,2))}</pre></details>`;
@@ -363,8 +370,8 @@ function openUser(u){
 }
 
 function toCSV(){
-  const head=['uid','name','email','gender','age','grade','joinGrade','city','source','testsDone','topDomain','type','strengths','recommended','chosen','entPair','entBest','entAttempts','entReadiness','xp','streak','bestStreak','activeDays','created','lastSeen','summary'];
-  const rows=filtered().map(u=>[u.id,u.name,u.email,GENDER[u.gender]||'',u.age??'',u.grade,u.joinGrade,u.city,u.source,u.tests??'',u.domain?u.domain.name:'',u.type||'',
+  const head=['uid','isTest','name','email','gender','age','grade','joinGrade','city','source','testsDone','topDomain','type','strengths','recommended','chosen','entPair','entBest','entAttempts','entReadiness','xp','streak','bestStreak','activeDays','created','lastSeen','summary'];
+  const rows=filtered().map(u=>[u.id,u.isTest?'test':'real',u.name,u.email,GENDER[u.gender]||'',u.age??'',u.grade,u.joinGrade,u.city,u.source,u.tests??'',u.domain?u.domain.name:'',u.type||'',
     (u.p.strengths||[]).map(x=>x.name).join('; '),(u.p.recommended||[]).map(x=>x.name).join('; '),u.chosen,u.entPair,Object.entries(u.entBest).map(([b,v])=>(BANK[b]||b)+' '+v+'%').join('; '),u.entAttempts,u.p.entReadiness??'',u.xp,u.streak,u.bestStreak,u.activeDays,u.created?u.created.toISOString():'',u.lastSeen?u.lastSeen.toISOString():'',u.p.summary||'']);
   const csv='﻿'+[head,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='tandau-users.csv'; a.click();
@@ -383,7 +390,7 @@ $('forgot').onclick = async ()=>{
 $('logout').onclick=()=>signOut(auth);
 $('copyUid').onclick=()=>navigator.clipboard.writeText($('myUid').textContent);
 $('copyToken').onclick=async()=>{ const t=await auth.currentUser.getIdToken(); await navigator.clipboard.writeText(t); $('copyToken').textContent='Токен скопирован (действует 1 час)'; setTimeout(()=>$('copyToken').textContent='Скопировать API-токен',3000); };
-['q','fGrade','fGender','fSource','fPair'].forEach(id=>$(id).addEventListener('input',renderAll));
+['q','fGrade','fGender','fSource','fPair','fType'].forEach(id=>$(id).addEventListener('input',renderAll));
 $('csv').onclick=toCSV; $('reload').onclick=()=>loadUsers().catch(showErr);
 $('rows').addEventListener('click',e=>{ const tr=e.target.closest('tr.u'); if(tr) openUser(USERS[+tr.dataset.i]); });
 
