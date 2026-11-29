@@ -445,6 +445,55 @@ tr:last-child td{border-bottom:0}
 .sc-dots{display:flex;gap:6px}.sc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sc-dots i.on{background:var(--gold)}
 body.has-scene{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.kyran.fly,.kyran.blink .eye,.fth.new{animation:none}}
+/* ---- Қыран-помощник (как в Duolingo): реакции на ответы ---- */
+#kfx{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(92vw,360px)}
+#kfx .kb{background:var(--surface);border:2px solid var(--gold);border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.25;box-shadow:0 8px 24px rgba(20,27,58,.18);color:var(--ink)}
+#kfx .kb small{display:block;font-weight:600;font-size:12px;color:var(--gold);margin-top:2px}
+#kfx .kw{position:relative;flex:none}
+#kfx .xp{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font:700 14px var(--display,system-ui);color:var(--gold);animation:xpUp 1s ease-out both;white-space:nowrap}
+#kfx.in{animation:kIn .38s cubic-bezier(.2,1.5,.4,1) both}
+#kfx.out{animation:kOut .25s ease-in forwards}
+#kfx.jump .kyran{animation:kJump .55s ease .15s 2}
+#kfx.sad .kyran{animation:kSad .8s ease .1s}
+#kfx.party .kyran{animation:kParty 1s ease .1s 2}
+#kfx.party .kb{border-color:var(--sky)}
+#kfx .rain{position:fixed;inset:0;pointer-events:none}
+@keyframes kIn{from{transform:translateY(130%) scale(.6);opacity:0}}
+@keyframes kOut{to{transform:translateY(130%);opacity:0}}
+@keyframes kJump{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px) rotate(-8deg)}65%{transform:translateY(0) scale(1.06,.92)}}
+@keyframes kSad{0%,100%{transform:none}30%{transform:rotate(-12deg) translateY(3px)}65%{transform:rotate(7deg)}}
+@keyframes kParty{0%,100%{transform:none}25%{transform:translateY(-24px) rotate(-14deg) scale(1.1)}50%{transform:translateY(0) rotate(10deg)}75%{transform:translateY(-12px) rotate(-6deg)}}
+@keyframes xpUp{from{opacity:0;transform:translate(-50%,8px)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-28px)}}
+/* ---- удобство прохождения тестов ---- */
+.runhead{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;background:var(--bg);padding:4px 0 8px;display:flex;flex-direction:column;gap:6px}
+.runhead .bar{height:10px}
+.likert .opt:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){
+ .likert{grid-template-columns:1fr;gap:8px}
+ .likert .opt{flex-direction:row;justify-content:flex-start;text-align:left;font-size:15px;padding:12px 14px;min-height:54px;gap:12px}
+ .likert .opt b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft);flex:none}
+ .likert .opt[aria-pressed="true"] b{background:var(--sky);color:#fff}
+ .q{font-size:19px}
+}
+.swzone{display:grid;place-items:center;min-height:330px;padding:8px 0}
+.swcard{position:relative;width:min(100%,360px);min-height:300px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 34px rgba(20,27,58,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px;text-align:center;touch-action:pan-y;user-select:none;cursor:grab;animation:pop .3s ease both}
+.swcard .swe{font-size:72px;line-height:1}.swcard p{font:700 21px/1.3 var(--display,system-ui);margin:0}
+.swlbl{position:absolute;top:18px;font-weight:800;font-size:15px;padding:4px 10px;border-radius:8px;border:3px solid;opacity:0;transition:opacity .15s}
+.swlbl.yes{left:16px;color:#1E8657;transform:rotate(-12deg)}.swlbl.no{right:16px;color:var(--bad);transform:rotate(12deg)}
+.swcard.to-yes .swlbl.yes,.swcard.to-no .swlbl.no{opacity:1}
+.swbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.swb{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:12px 6px;font-size:28px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:78px;cursor:pointer}
+.swb span{font-size:13px;font-weight:700;color:var(--ink)}.swb.yes{border-color:#1E8657;background:#E3F5EB}.swb.no{border-color:var(--bad);background:#FBE7E5}
+.hook{background:linear-gradient(135deg,var(--sky-soft),var(--gold-soft))}
+.kstat{display:flex;gap:10px;flex-wrap:wrap}.kstat span{background:var(--gold-soft);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
+.streak .flame{font-size:34px;filter:grayscale(1);opacity:.55}.streak.lit .flame{filter:none;opacity:1;animation:flick 1.6s ease-in-out infinite}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.wd i{display:grid;place-items:center;height:34px;border-radius:50%;background:var(--sky-soft);font-style:normal;font-size:16px;margin:0 auto;width:34px}
+.wd.on i{background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold)}.wd.today i{outline:2px dashed var(--gold);outline-offset:2px}.wd.fut i{opacity:.45}
+.wd span{display:block;font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+.hflame{font-weight:800;font-size:15px;padding:6px 10px;border-radius:999px;background:var(--sky-soft);filter:grayscale(1);opacity:.7;white-space:nowrap}.hflame.lit{background:var(--gold-soft);filter:none;opacity:1}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#kfx,#kfx *,.streak .flame{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1019,7 +1068,7 @@ function freshUser(email){
 
 /* ========================== STATE ========================== */
 const S = { uid:null, u:null, screen:'auth', p:{}, stack:[], authMode:'register', err:'', ai:null, aiBusy:false, entRun:null, filters:{profQ:'',profDom:'',uniCity:'',uniProf:'',uniPair:'',uniQ:''}, cmp:[], confirmLogout:false };
-function saveU(){ if(S.uid) store.set('tandau.user.'+S.uid, S.u); fbSyncSoon(); }
+function saveU(){ if(S.u) S.u.savedAt=Date.now(); if(S.uid) store.set('tandau.user.'+S.uid, S.u); fbSyncSoon(); }
 let fbSyncTimer=null;
 function fbSyncSoon(){ clearTimeout(fbSyncTimer); fbSyncTimer=setTimeout(fbSync, 2500); }
 function fbSync(){
@@ -1028,7 +1077,8 @@ function fbSync(){
  const data={ email:u.email, consent:u.consent||null, lastSeenWebAt:new Date().toISOString() };
  if(u.profile){ Object.assign(data,{ name:(pr.first+' '+pr.last).trim(), firstName:pr.first, lastName:pr.last, gender:pr.gender||null, age:pr.age!=null&&pr.age!==''?+pr.age:null,
    grade:String(pr.grade||''), joinGrade:pr.joinGrade?String(pr.joinGrade):null, joinedAt:pr.joinedAt||null, city:pr.city||'', interests:pr.interests||[], subjects:pr.subjects||[] }); }
- try{ data.portrait=portrait(u); }catch(e){ console.warn('portrait',e); }
+ if(u.profile){ try{ data.portrait=portrait(u); }catch(e){ console.warn('portrait',e); } }
+ try{ const st={...u}; delete st.chat; data.stateJson=JSON.stringify(st); }catch(e){}
  fb.saveProfile(data).catch(e=>console.warn('Firestore sync',e));
 }
 const GENDER = { m:{ru:'мужской',kk:'ер'}, f:{ru:'женский',kk:'әйел'}, '-':{ru:'не указан',kk:'көрсетілмеген'} };
@@ -1046,6 +1096,20 @@ function portrait(u){
  o.entPair=u.pair?(Array.isArray(u.pair)?u.pair.join(' + '):String(u.pair)):null;
  o.entReadiness=entProgress(u); o.entAttempts=(u.ent||[]).length;
  o.testsDone=TEST_IDS.filter(k=>u.tests[k].done).length;
+ o.testsList=TEST_IDS.filter(k=>u.tests[k].done);
+ o.entBest={}; [...new Set((u.ent||[]).map(a=>a.bank))].forEach(b=>{ const v=bestFor(u,b); if(v!=null) o.entBest[b]=v; });
+ // подробно по каждому предмету ЕНТ: попытки, динамика, темы — для админки
+ o.entBanks=userEntBanks(u); o.entStats={};
+ new Set([...o.entBanks, ...(u.ent||[]).map(a=>a.bank)]).forEach(b=>{ const bk=ENT[b]; if(!bk) return;
+  const xs=(u.ent||[]).filter(a=>a.bank===b), topics=[...new Set(bk.qs.map(q=>q[4]).filter(Boolean))];
+  const pc=a=>Math.round(a.right/a.total*100), last=xs[xs.length-1];
+  const weak=last?(last.wrongTopics||[]):[];
+  o.entStats[b]={ attempts:xs.length, questions:bk.qs.length, best:xs.length?Math.max(...xs.map(pc)):null, last:last?pc(last):null, first:xs.length?pc(xs[0]):null,
+   avg:xs.length?Math.round(xs.reduce((s,a)=>s+pc(a),0)/xs.length):null, history:xs.slice(-8).map(pc), lastAt:last?last.date:null,
+   topics:topics.length, mastered:last?topics.filter(t=>!weak.includes(t)).length:0, weak, answered:xs.reduce((s,a)=>s+a.total,0), required:ENT_MAND.includes(b) };
+ });
+ o.favs=(u.favs||[]).slice(0,20);
+ o.xp=u.xp||0; o.streak=streakOf(u); o.bestStreak=u.bestStreak||0; o.activeDays=(u.days||[]).length;
  o.stage = !o.testsDone ? 'explore' : !o.chosen ? 'define' : (o.entAttempts ? 'prepare' : 'chosen');
  const STAGE={explore:'Исследует себя',define:'Определяется с профессией',chosen:'Выбрал(а) профессию',prepare:'Готовится к ЕНТ'};
  o.stageName=STAGE[o.stage];
@@ -1207,6 +1271,55 @@ function axisVals(ans){
  const v=Object.values(ans);
  return [['E','I'],['S','N'],['T','F'],['J','P']].map(([a,b])=>{ const na=v.filter(x=>x===a).length, nb=v.filter(x=>x===b).length, tot=na+nb; return {a,b,v: tot? (nb-na)/tot : 0}; });
 }
+
+/* ---- Қыран реагирует на ответы (мотивация как в Duolingo) ---- */
+const CHEER = {
+ ok:{ru:['Отлично!','Так держать!','Супер!','Ты молодец!','Вперёд!','Класс!','Хороший ответ!'],kk:['Керемет!','Жарайсың!','Тамаша!','Алға!','Мықты!','Бәрекелді!']},
+ half:{ru:['Половина пути! 🦅','Уже полпути — лечу рядом!'],kk:['Жартысы өтті! 🦅','Жолдың жартысы!']},
+ near:{ru:['Ещё чуть-чуть!','Финиш близко!'],kk:['Аз қалды!','Мәреге жақынбыз!']},
+ right:{ru:['Верно! ✓','В точку!','Правильно!'],kk:['Дұрыс! ✓','Дәл таптың!']},
+ wrong:{ru:['Ничего страшного — посмотри объяснение','Не беда, разберёмся!'],kk:['Ештеңе етпейді — түсіндірмені оқы','Қорықпа, түсінеміз!']},
+ done:{ru:['Тест пройден! 🎉','Ты справился(лась)! 🎉'],kk:['Тест аяқталды! 🎉','Жарайсың, бітірдің! 🎉']}
+};
+const pick = k => { const a=CHEER[k][LANG==='kk'?'kk':'ru']; return a[Math.floor(Math.random()*a.length)]; };
+let kfxTimer=null;
+function cheer(mood, text, sub='', xp=0, ms=1150){
+ if(S.streakUp && mood!=='sad'){ const k=S.streakUp; S.streakUp=0; const big=[3,7,14,30,50,100].includes(k);
+   mood='party'; ms=Math.max(ms,2600); sub=text+(sub?' · '+sub:'');
+   text = k===1 ? tx('🔥 Серия началась! День 1','🔥 Серия басталды! 1-күн') : big ? tx(`🔥 ${k} ${daysRu(k)} подряд! Так держать!`,`🔥 Қатарынан ${k} күн! Жарайсың!`) : tx(`🔥 Серия: ${k} ${daysRu(k)} подряд!`,`🔥 Серия: ${k} күн қатарынан!`); }
+ let el=document.getElementById('kfx'); if(!el){ el=document.createElement('div'); el.id='kfx'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+ clearTimeout(kfxTimer);
+ el.className=''; void el.offsetWidth;
+ el.innerHTML=`${mood==='party'?rain():''}<div class="kb">${esc(text)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="kw">${xp?`<span class="xp">+${xp} XP</span>`:''}${kyran(mood==='party'?84:64)}</div>`;
+ el.className='in '+mood;
+ kfxTimer=setTimeout(()=>{ el.className='out '+mood; kfxTimer=setTimeout(()=>{ el.innerHTML=''; el.className=''; },260); }, ms);
+}
+// XP и серия дней: за каждый ответ — опыт, за каждый день с ответами — огонёк
+const todayKey = () => new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+function addXP(u, n){ u.xp=(u.xp||0)+n; const d=todayKey(); u.days=u.days||[]; if(!u.days.includes(d)){ u.days.push(d); if(u.days.length>400) u.days=u.days.slice(-400); const k=streakOf(u); u.bestStreak=Math.max(u.bestStreak||0,k); S.streakUp=k; ev('streak','d'+Math.min(k,99),k); } }
+function streakOf(u){ const set=new Set(u.days||[]); let n=0, t=Date.now()+5*36e5; if(!set.has(new Date(t).toISOString().slice(0,10))) t-=864e5; while(set.has(new Date(t).toISOString().slice(0,10))){ n++; t-=864e5; } return n; }
+const daysRu = k => (k%10===1&&k%100!==11)?'день':(k%10>=2&&k%10<=4&&(k%100<12||k%100>14))?'дня':'дней';
+const WD = { ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], kk:['Дс','Сс','Ср','Бс','Жм','Сн','Жс'] };
+function streakCard(u){
+ const k=streakOf(u), set=new Set(u.days||[]), today=todayKey(), now=new Date(today+'T00:00:00Z'), dow=(now.getUTCDay()+6)%7;
+ const week=[...Array(7)].map((_,i)=>{ const d=new Date(now.getTime()+(i-dow)*864e5).toISOString().slice(0,10); return {d, on:set.has(d), today:d===today, future:d>today}; });
+ const doneToday=set.has(today), names=WD[LANG==='kk'?'kk':'ru'];
+ const msg = !k ? tx('Ответь хотя бы на 1 вопрос — и начнётся серия 🔥','Кем дегенде 1 сұраққа жауап бер — серия басталады 🔥')
+   : doneToday ? tx(`Сегодня серия продлена! Приходи завтра, чтобы стало ${k+1}.`,`Бүгін серия жалғасты! Ертең кел — ${k+1} болады.`)
+   : tx('Серия сгорит в полночь — ответь хотя бы на 1 вопрос!','Түн ортасында серия өшеді — кем дегенде 1 сұраққа жауап бер!');
+ return `<div class="card stack streak ${doneToday?'lit':''}">
+  <div class="row"><span class="flame" aria-hidden="true">🔥</span><div class="grow"><div class="h2" style="margin:0">${k} ${tx(daysRu(k)+' подряд','күн қатарынан')}</div>
+   <div class="small muted">${esc(msg)}</div></div><div class="kstat" style="flex-direction:column;align-items:flex-end;gap:4px"><span>⭐ ${u.xp||0} XP</span>${u.bestStreak>1?`<span>🏆 ${tx('рекорд','рекорд')} ${u.bestStreak}</span>`:''}</div></div>
+  <div class="week">${week.map((w,i)=>`<div class="wd ${w.on?'on':''} ${w.today?'today':''} ${w.future?'fut':''}"><i>${w.on?'🔥':''}</i><span>${names[i]}</span></div>`).join('')}</div>
+  ${!doneToday?`<button class="btn block" data-a="${(()=>{ const nx=TEST_IDS.find(id=>!u.tests[id].done); return nx?'run:'+nx:'tab:tests'; })()}">${tx('Продлить серию','Серияны жалғастыру')} 🔥</button>`:''}
+ </div>`;
+}
+function cheerAnswer(done, total){
+ let k='ok';
+ if(done===Math.ceil(total/2)) k='half'; else if(total-done===2) k='near';
+ cheer(k==='half'?'party':'jump', pick(k), `${done}/${total}`, 10, k==='ok'?1100:1700);
+ if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+}
 function rain(){
  let h=''; for(let k=0;k<22;k++){ const left=(3+Math.random()*94).toFixed(1), delay=(Math.random()*0.6).toFixed(2), r=Math.round(Math.random()*480-240), sz=Math.round(12+Math.random()*12), c=Math.random()<.5?'var(--gold)':'var(--sky)';
   h+=`<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="left:${left}%;animation-delay:${delay}s;--r:${r}deg" aria-hidden="true"><path d="${KP}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/></svg>`; }
@@ -1354,7 +1467,7 @@ function openScene(kind, k){
 // Есть ли глава, которую пора отпраздновать?
 function checkStory(){
  const u=S.u; if(!u||!u.profile||S.scene) return;
- if(['auth','consent','onboard','run','ai'].includes(S.screen) || (S.screen==='entrun' && !(S.entRun&&S.entRun.finished))) return;
+ if(['auth','consent','onboard','run','ai','swipe','day'].includes(S.screen) || (S.screen==='entrun' && !(S.entRun&&S.entRun.finished))) return;
  const st=ensureStory(u);
  if(!st.prologue){ openScene('prologue'); return; }
  const chs=chapters(u);
@@ -1521,7 +1634,10 @@ async function doAuth(){
    if(!localOk){ S.err=t('errLogin'); return render(); }
    S.uid=a.uid;
   }
-  S.u=store.get('tandau.user.'+S.uid)||freshUser(em);
+  const local=store.get('tandau.user.'+S.uid);
+  let cloud=null; if(done && fb && fb.loadState){ try{ cloud=await fb.loadState(); }catch(e){ console.warn('loadState',e); } }
+  S.u = (cloud && (!local || (cloud.savedAt||0) > (local.savedAt||0))) ? {...freshUser(em), ...cloud, chat:(local&&local.chat)||[]} : (local||freshUser(em));
+  if(cloud && S.u!==local) store.set('tandau.user.'+S.uid, S.u);
  }
  ev(reg?'signup':'login');
  if(reg && !S.u.consent){ S.u.consent=newConsent(); }
@@ -1557,12 +1673,255 @@ function vOnboard(){
 }
 function syncDraftInputs(){ const d=S.draft; if(!d) return; const fn=document.getElementById('fn'); if(fn){ d.first=fn.value; d.last=document.getElementById('ln').value; d.city=document.getElementById('ct').value; const ag=document.getElementById('ag'); if(ag) d.age=ag.value; } }
 
+
+/* ========================== ЗАЦЕПИТЬ НЕОПРЕДЕЛИВШИХСЯ ========================== */
+// 1) Свайпы: 20 карточек-задач. «Интересно» / «Не моё» → 3 профессии без длинных тестов.
+const SWIPES = [
+ {e:'🐞', d:['it'], ru:'Разобраться, почему сломалось приложение', kk:'Қосымша неге бұзылғанын анықтау'},
+ {e:'🚑', d:['med'], ru:'Помочь человеку, которому стало плохо', kk:'Халі нашарлаған адамға көмектесу'},
+ {e:'🤖', d:['eng','it'], ru:'Собрать робота из деталей', kk:'Бөлшектерден робот құрастыру'},
+ {e:'💡', d:['biz'], ru:'Придумать, как заработать на своей идее', kk:'Өз идеяңнан қалай табыс табуды ойлап табу'},
+ {e:'🎨', d:['art'], ru:'Нарисовать дизайн для приложения или постера', kk:'Қосымшаға не постерге дизайн салу'},
+ {e:'🧑‍🏫', d:['edu'], ru:'Объяснить младшему брату сложную тему', kk:'Інішіңе қиын тақырыпты түсіндіру'},
+ {e:'⚖️', d:['law'], ru:'Разобраться, кто прав в споре', kk:'Даудағы кім дұрыс екенін анықтау'},
+ {e:'🧪', d:['sci'], ru:'Провести опыт и понять, почему так вышло', kk:'Тәжірибе жасап, неге солай болғанын түсіну'},
+ {e:'🏆', d:['sport'], ru:'Тренироваться и вести команду к победе', kk:'Жаттығып, команданы жеңіске жетелеу'},
+ {e:'📊', d:['it','biz'], ru:'Найти закономерность в таблице с числами', kk:'Сандар кестесінен заңдылық табу'},
+ {e:'🌱', d:['sci','med'], ru:'Ухаживать за животными или растениями', kk:'Жануарларға не өсімдіктерге күтім жасау'},
+ {e:'🏗️', d:['eng','art'], ru:'Спроектировать дом или мост', kk:'Үй не көпір жобалау'},
+ {e:'🎬', d:['art','biz'], ru:'Вести блог и снимать видео', kk:'Блог жүргізіп, видео түсіру'},
+ {e:'🎤', d:['edu','law'], ru:'Выступить перед всем классом', kk:'Бүкіл сынып алдында сөйлеу'},
+ {e:'🛡️', d:['it','law'], ru:'Защитить друга от мошенников в интернете', kk:'Досыңды интернеттегі алаяқтардан қорғау'},
+ {e:'🏕️', d:['sci','sport'], ru:'Поехать в экспедицию в горы или степь', kk:'Тауға не далаға экспедицияға бару'},
+ {e:'🎉', d:['biz','edu'], ru:'Организовать школьный праздник', kk:'Мектеп мерекесін ұйымдастыру'},
+ {e:'🫀', d:['med','sport'], ru:'Узнать, как устроено тело человека', kk:'Адам денесі қалай жұмыс істейтінін білу'},
+ {e:'✍️', d:['art','law'], ru:'Написать статью или перевести текст', kk:'Мақала жазу не мәтін аудару'},
+ {e:'💰', d:['biz'], ru:'Посчитать бюджет семьи и найти, где сэкономить', kk:'Отбасы бюджетін есептеп, үнемдеу жолын табу'},
+];
+function swipeResult(likes){
+ const shown={}, liked={};
+ SWIPES.forEach((c,i)=>c.d.forEach(d=>{ shown[d]=(shown[d]||0)+1; if(likes[i]===1) liked[d]=(liked[d]||0)+1; }));
+ const dom={}; Object.keys(DOMAINS).forEach(d=>dom[d]=shown[d]?(liked[d]||0)/shown[d]:0);
+ const ranked=PROFS.map(p=>{ const ws=Object.values(p.w).reduce((a,b)=>a+b,0); return {p, score:Object.entries(p.w).reduce((a,[d,w])=>a+w*dom[d],0)/ws}; }).sort((a,b)=>b.score-a.score);
+ const topDom=Object.keys(dom).filter(d=>dom[d]>0).sort((a,b)=>dom[b]-dom[a]).slice(0,3);
+ return {dom, topDom, top:ranked.slice(0,3)};
+}
+function vSwipe(){
+ const W=S.sw||(S.sw={i:0,likes:[]}), n=SWIPES.length;
+ if(W.i>=n){
+  const r=swipeResult(W.likes), likedN=W.likes.filter(x=>x===1).length;
+  return `${topbar(tx('Твои профессии','Сенің мамандықтарың'))}<div class="stack">
+   <div class="card stack reveal" style="text-align:center;align-items:center">${rain()}${kyran(84,'blink')}
+    <div class="h2">${likedN? tx('Вот что тебе может подойти!','Саған мыналар сай болуы мүмкін!') : tx('Ничего не зацепило — и это нормально!','Ештеңе ұнамады — бұл қалыпты жағдай!')}</div>
+    <p class="muted" style="margin:0">${likedN? tx(`Тебе понравилось ${likedN} из ${n} задач. Больше всего: `,`${n} тапсырманың ${likedN}-і ұнады. Ең көбі: `)+r.topDom.map(d=>L(DOMAINS[d])).join(', ') : tx('Попробуй «День из жизни» в любой профессии — иногда интерес появляется в деле.','Кез келген мамандықта «Бір күн» ойынын байқап көр — қызығушылық іс барысында пайда болады.')}</p></div>
+   ${likedN?`<div class="card"><div class="list">${r.top.map((x,k)=>`<button class="li" data-a="prof:${x.p.id}"><span class="ico num ${k===0?'gold':''}">${Math.round(x.score*100)}</span><span class="grow"><b>${esc(L(x.p.name))}</b><br><span class="small muted">${esc(Object.keys(x.p.w).map(d=>L(DOMAINS[d])).join(' · '))}</span></span>${DAYS[x.p.id]?`<span class="tag gold">${tx('есть игра','ойын бар')}</span>`:''}</button>`).join('')}</div></div>`:''}
+   ${likedN && DAYS[r.top[0].p.id]?`<button class="btn gold block" data-a="day:${r.top[0].p.id}">🎮 ${tx('Прожить день','Бір күн өмір сүру')}: ${esc(L(r.top[0].p.name))}</button>`:''}
+   <button class="btn ghost block" data-a="run:interest">${tx('Хочу точнее — пройти тест интересов','Дәлірек керек — қызығушылық тестін өту')}</button>
+   <button class="link small" data-a="swreset">${tx('Свайпнуть заново','Қайта свайптау')}</button>
+  </div>`;
+ }
+ const c=SWIPES[W.i], pct=Math.round(W.i/n*100);
+ return `${topbar(tx('Что тебе интересно?','Саған не қызық?'))}<div class="stack">
+  <div class="runhead"><div class="row small muted num"><span class="grow">${W.i+1} / ${n}</span><span>${tx('Свайп вправо — интересно','Оңға — қызық')}</span></div>${bar(pct)}</div>
+  <div class="swzone"><div class="swcard" id="swcard"><div class="swe">${c.e}</div><p>${esc(LANG==='kk'?c.kk:c.ru)}</p>
+   <span class="swlbl yes">${tx('ИНТЕРЕСНО','ҚЫЗЫҚ')}</span><span class="swlbl no">${tx('НЕ МОЁ','МЕНІКІ ЕМЕС')}</span></div></div>
+  <div class="swbtns"><button class="swb no" data-a="sw:0" aria-label="${tx('Не моё','Менікі емес')}">👎<span>${tx('Не моё','Менікі емес')}</span></button>
+   <button class="swb skip" data-a="sw:-1">🤷<span>${tx('Не знаю','Білмеймін')}</span></button>
+   <button class="swb yes" data-a="sw:1" aria-label="${tx('Интересно','Қызық')}">👍<span>${tx('Интересно','Қызық')}</span></button></div>
+  <p class="small muted" style="text-align:center;margin:0">${tx('Не думай долго — отвечай сердцем','Ұзақ ойланба — жүрегіңмен жауап бер')} · ← →</p>
+ </div>`;
+}
+function swipeAnswer(v){
+ const W=S.sw; if(!W||W.i>=SWIPES.length||S.swBusy) return;
+ const card=document.getElementById('swcard'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ S.swBusy=true;
+ if(card && !reduce){ card.style.transition='transform .28s ease, opacity .28s ease'; card.style.transform=v===1?'translateX(140%) rotate(18deg)':v===0?'translateX(-140%) rotate(-18deg)':'translateY(-120%)'; card.style.opacity='0'; }
+ setTimeout(()=>{ W.likes[W.i]=v; W.i++; addXP(S.u,2); S.swBusy=false;
+  if(W.i>=SWIPES.length){ const r=swipeResult(W.likes); S.u.swipe={at:Date.now(),likes:W.likes,top:r.top.map(x=>x.p.id),dom:r.topDom}; addXP(S.u,30); saveU(); ev('swipe_done',r.top[0]?r.top[0].p.id:'none',null,W.likes.filter(x=>x===1).length);
+   render(); window.scrollTo(0,0); cheer('party', tx('Готово! Вот твои профессии 🎉','Дайын! Міне, сенің мамандықтарың 🎉'), '', 30, 2200); }
+  else { saveU(); render(); if(v===1 && W.i%5===0) cheer('jump', pick('ok'), `${W.i}/${SWIPES.length}`, 0, 900); }
+ }, reduce?0:260);
+}
+function bindSwipe(){
+ const card=document.getElementById('swcard'); if(!card) return;
+ let x0=null, dx=0;
+ card.addEventListener('pointerdown',e=>{ x0=e.clientX; dx=0; card.setPointerCapture(e.pointerId); card.style.transition='none'; });
+ card.addEventListener('pointermove',e=>{ if(x0==null) return; dx=e.clientX-x0; card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`; card.classList.toggle('to-yes',dx>40); card.classList.toggle('to-no',dx<-40); });
+ const end=()=>{ if(x0==null) return; x0=null; card.classList.remove('to-yes','to-no');
+  if(dx>90) swipeAnswer(1); else if(dx<-90) swipeAnswer(0); else { card.style.transition='transform .2s ease'; card.style.transform=''; } };
+ card.addEventListener('pointerup',end); card.addEventListener('pointercancel',end);
+}
+
+// 2) «День из жизни»: 3 ситуации из реальной работы, у каждой выбор и объяснение от профессионала.
+const DAYS = {
+ dev:{e:'💻', intro:'Ты — разработчик в IT-компании в Астане. Утро, ноутбук, кофе. Поехали!', steps:[
+  {q:'09:30. Пользователи пишут: «Приложение вылетает при оплате». Что делаешь первым?', o:[
+   ['Ищу в логах, на каком шаге падает',2,'Так и работают профи: сначала факты — логи покажут точное место ошибки.'],
+   ['Сразу переписываю весь модуль оплаты',0,'Рискованно: можно сломать ещё больше. Сначала нужно найти причину.'],
+   ['Пишу пользователям «попробуйте позже»',1,'Ответить людям важно, но баг сам не исчезнет — его надо найти.']]},
+  {q:'12:00. Нашёл ошибку: не проверялось, что сумма больше нуля. Как исправить надёжно?', o:[
+   ['Добавить проверку и автотест на этот случай',2,'Отлично! Тест не даст ошибке вернуться — так делают в хороших командах.'],
+   ['Добавить проверку и сразу выложить',1,'Сработает, но без теста ошибка может вернуться через месяц.'],
+   ['Попросить коллегу, пусть сам разбирается',0,'Команда помогает, но свою задачу лучше довести до конца.']]},
+  {q:'16:00. Код готов. Что дальше?', o:[
+   ['Отправить на код-ревью коллеге',2,'Да! Второй взгляд ловит ошибки, а ты учишься у опытных.'],
+   ['Выложить в пятницу вечером без проверки',0,'Классическая ошибка программистов 😅 Выходные могут пройти в починке.'],
+   ['Записать в отчёт и забыть',1,'Отчёт нужен, но код ещё должен пройти проверку.']]}]},
+ doc:{e:'🩺', intro:'Ты — врач-терапевт в поликлинике Шымкента. В коридоре очередь. Начинаем приём!', steps:[
+  {q:'В очереди трое: подросток с насморком, бабушка на плановый осмотр и мужчина, который держится за грудь и бледный. Кого первым?', o:[
+   ['Мужчину с болью в груди',2,'Верно. Боль в груди может быть опасной — врачи сначала исключают угрозу жизни.'],
+   ['Того, кто пришёл раньше',0,'По очереди честно, но в медицине сначала самые срочные случаи.'],
+   ['Бабушку — она дольше ждёт',1,'Заботливо, но её визит плановый, а у мужчины может быть экстренное состояние.']]},
+  {q:'Пациенту нужен анализ, но он боится сдавать кровь. Что скажешь?', o:[
+   ['Спокойно объясню, зачем это нужно и что будет быстро',2,'Так и строится доверие: врач — это ещё и умение говорить с людьми.'],
+   ['«Без анализа не приходите»',0,'Строго, но испуганный пациент может просто не вернуться.'],
+   ['Назначу лечение без анализа',1,'Без анализа легко ошибиться с диагнозом.']]},
+  {q:'Конец смены, осталось 10 карт пациентов. Что делаешь?', o:[
+   ['Аккуратно заполняю — завтра их прочтёт другой врач',2,'Да, точные записи — это безопасность пациента.'],
+   ['Заполню завтра, сейчас устал(а)',1,'Понятно, но завтра детали забудутся.'],
+   ['Пишу коротко «всё норм»',0,'Такая запись не поможет следующему врачу.']]}]},
+ civil:{e:'🏗️', intro:'Ты — инженер-строитель. Сегодня на стройке жилого дома в Алматы. Каска на месте?', steps:[
+  {q:'Прораб говорит: «Бетон привезли, но он уже начал схватываться». Что делаешь?', o:[
+   ['Не заливаю и требую новую партию',2,'Правильно: плохой бетон — трещины и риск для жильцов через годы.'],
+   ['Заливаю, чтобы не терять время',0,'Сроки важны, но экономия здесь может стоить безопасности.'],
+   ['Добавлю воды, чтобы был жидким',1,'Так часто делают, но вода снижает прочность бетона.']]},
+  {q:'Землетрясения в Алматы — реальность. Как это учитываешь?', o:[
+   ['Проверяю расчёт каркаса на сейсмику по нормам',2,'Именно! Инженеры считают нагрузки, чтобы дом выстоял.'],
+   ['Делаю стены толще — так надёжнее',1,'Не всегда: толстые стены тяжелее и могут сделать хуже. Нужен расчёт.'],
+   ['Это задача архитектора',0,'Архитектор отвечает за вид, а прочность считает инженер.']]},
+  {q:'Рабочий без каски на высоте. Твоя реакция?', o:[
+   ['Останавливаю работу, пока не наденет',2,'Безопасность — главное правило стройки.'],
+   ['Сделаю замечание в конце дня',1,'До конца дня может случиться беда.'],
+   ['Не моё дело',0,'Инженер отвечает за безопасность на объекте.']]}]},
+ econ:{e:'📈', intro:'Ты — финансовый аналитик в банке. На столе отчёты, на экране графики.', steps:[
+  {q:'Клиент хочет кредит на кафе. Что проверишь в первую очередь?', o:[
+   ['План: сколько будет приносить кафе и хватит ли на выплаты',2,'Верно — банки смотрят, сможет ли бизнес вернуть деньги.'],
+   ['Какое красивое у него название',0,'Название важно для маркетинга, но не для решения по кредиту.'],
+   ['Сколько у него друзей-клиентов',1,'Это плюс, но нужны цифры: доходы и расходы.']]},
+  {q:'Курс тенге резко изменился. Что делаешь?', o:[
+   ['Пересчитываю риски по валютным кредитам',2,'Да! Аналитик быстро оценивает, кого это ударит.'],
+   ['Жду, пока само пройдёт',0,'В финансах ожидание может стоить денег.'],
+   ['Пишу пост в соцсетях',1,'Мнение интересно, но работа — в расчётах.']]},
+  {q:'Нужно объяснить директору сложный отчёт за 2 минуты. Как?', o:[
+   ['Один график и три главных вывода',2,'Отлично — умение просто объяснить цифры очень ценится.'],
+   ['Показываю все 40 страниц',0,'Директор утонет в деталях.'],
+   ['Говорю «всё нормально»',1,'Слишком мало — нужны факты.']]}]},
+ ux:{e:'🎨', intro:'Ты — UX/UI-дизайнер. Делаешь приложение для доставки еды. Открываем Figma!', steps:[
+  {q:'Люди бросают заказ на экране оплаты. Почему — как узнать?', o:[
+   ['Посмотрю, как 5 реальных людей пробуют заказать',2,'Это юзабилити-тест — главный инструмент дизайнера.'],
+   ['Сделаю кнопку ярче',1,'Может помочь, но сначала нужно понять причину.'],
+   ['Спрошу у начальника, какой цвет ему нравится',0,'Дизайн делают для пользователей, а не для вкуса начальника.']]},
+  {q:'Оказалось, в форме 12 полей. Что делаешь?', o:[
+   ['Оставляю только нужные — 4 поля',2,'Меньше шагов — больше заказов. Простота — суперсила дизайнера.'],
+   ['Делаю красивый фон',0,'Красиво, но полей по-прежнему 12.'],
+   ['Разбиваю на 3 экрана по 4 поля',1,'Лучше, чем было, но шагов всё равно много.']]},
+  {q:'Нужно, чтобы приложение было удобным и для бабушек. Что учтёшь?', o:[
+   ['Крупный шрифт и понятные подписи к кнопкам',2,'Да! Это называется доступность.'],
+   ['Модные мелкие иконки без текста',0,'Модно, но непонятно многим людям.'],
+   ['Отдельное приложение для пожилых',1,'Можно, но проще сделать одно удобное для всех.']]}]},
+ lawyer:{e:'⚖️', intro:'Ты — юрист. Сегодня к тебе пришёл человек с проблемой. Слушаем внимательно.', steps:[
+  {q:'Клиент: «Мне продали телефон с браком, магазин не меняет». С чего начнёшь?', o:[
+   ['Попрошу чек и гарантию и изучу закон о защите прав потребителей',2,'Верно: юрист опирается на документы и закон.'],
+   ['Посоветую написать гневный отзыв',1,'Иногда помогает, но это не юридический путь.'],
+   ['Скажу, что ничего не сделать',0,'У покупателя есть права, закон на его стороне.']]},
+  {q:'Магазин отвечает отказом. Следующий шаг?', o:[
+   ['Пишу официальную претензию с требованием и сроком',2,'Да — письменная претензия часто решает спор без суда.'],
+   ['Сразу в суд',1,'Можно, но суд дольше; сначала обычно пишут претензию.'],
+   ['Звоню и кричу',0,'Эмоции не помогут, нужны аргументы.']]},
+  {q:'Друг просит рассказать о деле клиента. Что ответишь?', o:[
+   ['Не могу — это конфиденциально',2,'Правильно: тайна клиента — основа доверия к юристу.'],
+   ['Расскажу без имён',1,'Лучше вообще не обсуждать детали.'],
+   ['Расскажу всё, он же друг',0,'Так юрист может лишиться доверия и лицензии.']]}]},
+ tmath:{e:'📐', intro:'Ты — учитель математики в 8 «Б». Звонок! 25 учеников смотрят на тебя.', steps:[
+  {q:'Половина класса не понимает дроби. Что делаешь?', o:[
+   ['Объясняю на пицце и деньгах',2,'Отлично! Примеры из жизни делают математику понятной.'],
+   ['Повторяю то же самое громче',0,'Громкость не помогает понять 😅'],
+   ['Задаю больше домашки',1,'Практика важна, но сначала нужно понимание.']]},
+  {q:'Ученик сделал ошибку у доски, класс смеётся. Твоя реакция?', o:[
+   ['«Отличная ошибка — давайте разберём, почему так получилось»',2,'Да! Безопасная атмосфера — и все учатся на ошибках.'],
+   ['Смеюсь со всеми',0,'Ученик может больше никогда не выйти к доске.'],
+   ['Сажаю его на место',1,'Спокойно, но шанс научиться упущен.']]},
+  {q:'Сильный ученик скучает. Как быть?', o:[
+   ['Даю олимпиадную задачу',2,'Каждому свой уровень — так растут чемпионы.'],
+   ['Прошу сидеть тихо',0,'Так интерес к математике быстро пропадёт.'],
+   ['Прошу помочь соседу',1,'Хорошо для обоих, но ему тоже нужен вызов.']]}]},
+ data:{e:'📊', intro:'Ты — аналитик данных в маркетплейсе. У тебя миллионы строк данных и вопрос от команды.', steps:[
+  {q:'Продажи упали на 20% за неделю. С чего начнёшь?', o:[
+   ['Разобью по городам, категориям и дням — найду, где упало',2,'Так и работают аналитики: делим данные, пока не найдём причину.'],
+   ['Скажу, что сезон такой',0,'Это догадка, а не анализ.'],
+   ['Посмотрю общий график',1,'Начало хорошее, но общий график не покажет причину.']]},
+  {q:'Нашёл: упали продажи только на телефонах в Караганде. Что дальше?', o:[
+   ['Проверю: может, сломалась доставка или закончился товар',2,'Да! Данные указывают, где искать — дальше проверяешь гипотезы.'],
+   ['Отключу рекламу в Караганде',0,'Решение без понимания причины может сделать хуже.'],
+   ['Напишу отчёт «всё плохо»',1,'Мало конкретики — команде нужен вывод.']]},
+  {q:'Как показать результат команде?', o:[
+   ['Дашборд с главным графиком и рекомендацией',2,'Отлично — хороший аналитик превращает цифры в решения.'],
+   ['Таблица на 10 000 строк',0,'Никто не дочитает 😅'],
+   ['Расскажу устно на планёрке',1,'Хорошо, но без визуализации быстро забудут.']]}]},
+};
+function vDay(){
+ const D=S.day, sc=DAYS[D.id], p=PROF[D.id], n=sc.steps.length;
+ if(D.step>=n){
+  const max=n*2, pct=Math.round(D.score/max*100);
+  const verdict = pct>=80? tx(`Ты справился(лась) как настоящий профессионал! ${p.name.ru} — возможно, твоё.`,`Нағыз маман сияқты орындадың!`) : pct>=50? tx('Неплохо! Многое уже чувствуешь интуитивно.','Жаман емес! Көп нәрсені интуитивті сезесің.') : tx('Было непросто — и это нормально. Главное, понравилось ли тебе?','Оңай болмады — бұл қалыпты. Ең бастысы, саған ұнады ма?');
+  return `${topbar(L(p.name))}<div class="stack">${kkNote()}
+   <div class="card stack reveal" style="text-align:center;align-items:center">${pct>=80?rain():''}${kyran(84,'blink')}
+    <div class="big num">${D.score} / ${max}</div><div class="h2">${esc(verdict)}</div></div>
+   ${D.rated==null?`<div class="card stack"><div class="h2">${tx('Тебе понравился этот день?','Бұл күн саған ұнады ма?')}</div>
+    <div class="swbtns"><button class="swb no" data-a="dayrate:0">😕<span>${tx('Не моё','Менікі емес')}</span></button><button class="swb skip" data-a="dayrate:1">😐<span>${tx('Так себе','Орташа')}</span></button><button class="swb yes" data-a="dayrate:2">🤩<span>${tx('Хочу ещё!','Тағы керек!')}</span></button></div></div>`
+   : `<div class="card stack">${D.rated===2?`<p style="margin:0">${tx('Супер! Добавил профессию в избранное ⭐. Посмотри, какие предметы ЕНТ для неё нужны.','Керемет! Мамандықты таңдаулыларға қостым ⭐.')}</p><button class="btn" data-a="prof:${p.id}">${tx('Открыть профессию','Мамандықты ашу')}</button>`
+     : `<p style="margin:0">${tx('Это тоже результат: теперь ты знаешь, что тебе не очень подходит. Попробуй другую профессию!','Бұл да нәтиже: енді саған не сай емес екенін білесің. Басқа мамандықты байқап көр!')}</p>`}
+     <button class="btn soft" data-a="days">${tx('Попробовать другую профессию','Басқа мамандықты байқау')}</button></div>`}
+  </div>`;
+ }
+ const st=sc.steps[D.step], picked=D.picked;
+ return `${topbar(`${sc.e} ${L(p.name)}`)}<div class="stack">${kkNote()}
+  <div class="runhead"><div class="row small muted num"><span class="grow">${tx('Ситуация','Жағдай')} ${D.step+1} / ${n}</span><span>⭐ ${D.score}</span></div>${bar(Math.round(D.step/n*100),'gold')}</div>
+  ${D.step===0&&picked==null?`<div class="guide card"><div class="row">${kyran(48)}<div class="bubble" style="margin:0">${esc(sc.intro)}</div></div></div>`:''}
+  <div class="card stack"><p class="q">${esc(st.q)}</p><div class="opts">${st.o.map((o,j)=>{ let cls=''; if(picked!=null){ if(o[1]===2) cls='right'; else if(j===picked) cls=o[1]===1?'':'wrong'; }
+   return `<button class="opt ${cls}" data-a="daypick:${j}" ${picked!=null?'disabled':''} aria-pressed="${picked===j}">${esc(o[0])}</button>`; }).join('')}</div>
+   ${picked!=null?`<div class="${st.o[picked][1]===2?'note':st.o[picked][1]===1?'note':'err'}" role="status">${esc(st.o[picked][2])}</div>`:''}</div>
+  ${picked!=null?`<button class="btn block" data-a="daynext">${D.step===n-1?tx('Завершить день','Күнді аяқтау'):tx('Дальше','Әрі қарай')} →</button>`:''}
+ </div>`;
+}
+function vDays(){
+ const done=S.u.days_played||{};
+ return `${topbar(tx('День из жизни','Бір күн'))}<div class="stack">${kkNote()}
+  <div class="guide card"><div class="row">${kyran(52)}<div class="bubble" style="margin:0">${tx('Выбери профессию и проживи один рабочий день: 3 ситуации, твои решения и советы от профи. 3 минуты!','Мамандықты таңдап, бір жұмыс күнін өткіз: 3 жағдай, сенің шешімдерің. 3 минут!')}</div></div></div>
+  <div class="card"><div class="list">${Object.keys(DAYS).map(id=>`<button class="li" data-a="day:${id}"><span class="ico" style="font-size:22px">${DAYS[id].e}</span><span class="grow"><b>${esc(L(PROF[id].name))}</b><br><span class="small muted">${done[id]!=null?tx('пройдено','өтілді')+' · '+['😕','😐','🤩'][done[id]]:tx('3 ситуации · ~3 мин','3 жағдай · ~3 мин')}</span></span><span class="muted">›</span></button>`).join('')}</div></div>
+ </div>`;
+}
+function hookCard(u){
+ const sw=u.swipe;
+ return `<div class="card stack hook">
+  <div class="row"><span style="font-size:30px" aria-hidden="true">🤔</span><div class="grow"><div class="h2" style="margin:0">${tx('Не знаешь, кем стать?','Кім болатыныңды білмейсің бе?')}</div>
+   <div class="small muted">${sw? tx('Твой топ по свайпам: ','Свайп бойынша топ: ')+sw.top.slice(0,2).map(id=>L(PROF[id].name)).join(', ') : tx('Начни с игры — без длинных тестов','Ойыннан баста — ұзақ тестсіз')}</div></div></div>
+  <div class="row wrap"><button class="btn grow" data-a="swipe">👆 ${sw?tx('Свайпнуть ещё раз','Қайта свайптау'):tx('20 свайпов — 1 минута','20 свайп — 1 минут')}</button>
+   <button class="btn soft grow" data-a="days">🎮 ${tx('День из жизни','Бір күн')}</button></div>
+ </div>`;
+}
+
+function testsCard(u){
+ const done=TEST_IDS.filter(k=>u.tests[k].done).length; if(done>=TEST_IDS.length) return '';
+ const next=TEST_IDS.find(k=>!u.tests[k].done), n=answered(u,next), pct=Math.round(done/TEST_IDS.length*100);
+ return `<div class="card stack">
+  <div class="row"><div class="grow"><div class="eyebrow">${tx('Твой прогресс','Сенің прогресің')}</div>
+   <div class="h2" style="margin-top:4px">${tx('Пройдено тестов','Өтілген тест')}: ${done} ${tx('из','/')} ${TEST_IDS.length}</div>
+   <div class="small muted">${done? tx('Осталось совсем немного — после всех трёх Tandau точнее подберёт профессии.','Аз қалды — үшеуінен кейін Tandau мамандықты дәлірек таңдайды.') : tx('3 коротких теста ≈ 10 минут, и Tandau подберёт тебе профессии.','3 қысқа тест ≈ 10 минут, сосын Tandau саған мамандық таңдайды.')}</div></div>
+   <b class="num" style="font-size:28px">${done}/${TEST_IDS.length}</b></div>
+  ${bar(pct)}
+  <button class="btn block" data-a="run:${next}">${n? t('cont') : t('start')}: ${esc(t(TESTS[next].name))} <span aria-hidden="true">→</span></button>
+ </div>`;
+}
 function vHome(){
  const u=S.u, pr=u.profile, g=guideNow(u), chs=chapters(u), s=ST(), fc=featherCount(u), recs=recommend(u).slice(0,3);
  const firstOpen=chs.findIndex(c=>!c.done), tk=tasks(u).filter(x=>x.act!==g.a && !x.act.startsWith('run:')).slice(0,3);
- return `<div class="top"><h1 class="hello"><span class="big">${t('hello')}, ${esc(pr.first)}</span></h1>${langSw()}</div>
+ return `<div class="top"><h1 class="hello"><span class="big">${t('hello')}, ${esc(pr.first)}</span></h1><span class="hflame ${new Set(u.days||[]).has(todayKey())?'lit':''}" title="${tx('Серия дней','Күндер сериясы')}">🔥 ${streakOf(u)}</span>${langSw()}</div>
  <div class="stack">
   <div class="vhero vh-home">${heroBg()}<div class="vh-in"><span class="eyebrow">${LANG==='kk'?'Таңдау':'Таңдау'}</span><b>${LANG==='kk'?'Болашағыңды бүгін таңда':'Выбери своё будущее сегодня'}</b></div></div>
+  ${!u.chosen?hookCard(u):''}
+  ${testsCard(u)}
+  ${streakCard(u)}
   <div class="guide card">
    <div class="row"><button class="kbtn" data-a="story" aria-label="${t('replayStory')}">${kyran(60,'blink')}</button>
     <div class="grow"><div class="eyebrow">${g.all? t('storyEnd') : esc(s.chapterOf(g.k)+' · '+s.ch[g.k-1])}</div><div class="row small muted" style="gap:6px;margin-top:4px">${feathers(fc)}<span class="num">${fc}/5</span></div></div></div>
@@ -1628,7 +1987,7 @@ function vRun(){
  else opts=`<div class="opts">${['a','b'].map(k=>`<button class="opt" data-a="ans:${q[k].v}" aria-pressed="${val===q[k].v}">${esc(L(q[k]))}</button>`).join('')}</div>`;
  const last = i===test.qs.length-1;
  return `${topbar(t(test.name))}<div class="stack">
-  <div class="row small muted num"><span class="grow">${t('qOf')} ${i+1} ${t('of')} ${test.qs.length}</span><span>${pct}%</span></div>${bar(pct)}
+  <div class="runhead"><div class="row small muted num"><span class="grow">${t('qOf')} ${i+1} ${t('of')} ${test.qs.length}</span><span>⭐ ${S.u.xp||0} XP · ${pct}%</span></div>${bar(pct)}</div>
   <div class="card stack"><p class="q">${esc(L(q))}</p>${opts}</div>
   <div class="row"><button class="btn ghost grow" data-a="qprev" ${i===0?'disabled':''}>${t('prev')}</button>
    <button class="btn grow" data-a="${last?'qfinish':'qnext'}" ${val==null?'disabled':''}>${last?t('finish'):t('nextQ')}</button></div>
@@ -1677,7 +2036,8 @@ function vProf(){
  <div class="stack">${kkNote()}
   <div class="card stack"><div class="row" style="gap:16px;align-items:center">${profIco(p,true)}<p style="margin:0;flex:1">${esc(p.desc)}</p></div>
    <div class="chips">${Object.keys(p.w).map(d=>`<span class="tag">${esc(L(DOMAINS[d]))}</span>`).join('')}</div>
-   ${isCh?`<span class="tag good">✓ ${t('chosen')}</span>`:`<button class="btn" data-a="choose:${p.id}">${t('choose')}</button>`}</div>
+   ${isCh?`<span class="tag good">✓ ${t('chosen')}</span>`:`<button class="btn" data-a="choose:${p.id}">${t('choose')}</button>`}
+   ${DAYS[p.id]?`<button class="btn soft" data-a="day:${p.id}">🎮 ${tx('Прожить один день в этой профессии','Осы мамандықта бір күн өткізу')}</button>`:''}</div>
   <div class="card stack">
    <div><div class="eyebrow">${t('entSubj')}</div><p style="margin:6px 0 0"><b>${esc(pairName(p.ent))}</b></p><p class="small muted" style="margin:4px 0 0">${t('qBank')}</p></div>
    ${sec('schoolSubj',p.sch.map(subjName))}${sec('duties',p.duties)}${sec('skills',p.skills)}${sec('programs',p.programs)}${sec('jobs',p.jobs)}
@@ -1802,7 +2162,7 @@ function vEntRun(){
  }
  const q=bank.qs[R.i], pct=Math.round(R.i/bank.qs.length*100);
  return `${topbar(bankName(R.bank))}<div class="stack">
-  <div class="row small muted num"><span class="grow">${t('qOf')} ${R.i+1} ${t('of')} ${bank.qs.length}</span><span>${t('correct')}: ${R.right}</span></div>${bar(pct,'gold')}
+  <div class="runhead"><div class="row small muted num"><span class="grow">${t('qOf')} ${R.i+1} ${t('of')} ${bank.qs.length}</span><span>${R.streak>=2?'🔥 '+R.streak+' · ':''}${t('correct')}: ${R.right}</span></div>${bar(pct,'gold')}</div>
   ${bank.passage?`<div class="passage">${esc(bank.passage)}</div>`:''}
   <div class="card stack ${S.entFx==='next'?'q-in':''}"><p class="q">${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>{ let cls=''; if(R.checked){ if(j===q[2]) cls='right'; else if(j===R.sel) cls='wrong'; }
    const fx = S.entFx==='check' && ((j===q[2] && R.sel===q[2]) || (j===R.sel && R.sel!==q[2])) ? ' fx' : '';
@@ -1962,11 +2322,11 @@ function scrollChat(){ requestAnimationFrame(()=>window.scrollTo(0,document.body
 
 /* ========================== RENDER ========================== */
 const NAV=[['home','nHome'],['tests','nTests'],['profs','nProfs'],['unis','nUnis'],['profile','nProfile']];
-const ROOT_OF={home:'home',tests:'tests',run:'tests',result:'tests',entrun:'tests',recs:'home',profs:'profs',prof:'profs',compare:'profs',unis:'unis',uni:'unis',profile:'profile',onboard:'profile'};
+const ROOT_OF={home:'home',tests:'tests',run:'tests',result:'tests',entrun:'tests',recs:'home',profs:'profs',prof:'profs',compare:'profs',unis:'unis',uni:'unis',profile:'profile',onboard:'profile',swipe:'home',day:'profs',days:'profs'};
 function render(){
  document.documentElement.lang = LANG==='kk'?'kk':'ru';
  const app=document.getElementById('app'), chrome=document.getElementById('chrome');
- const V={auth:vAuth,consent:vConsent,onboard:vOnboard,home:vHome,tests:vTests,run:vRun,result:vResult,recs:vRecs,profs:vProfs,prof:vProf,compare:vCompare,unis:vUnis,uni:vUni,entrun:vEntRun,profile:vProfile,ai:vAI};
+ const V={swipe:vSwipe,day:vDay,days:vDays,auth:vAuth,consent:vConsent,onboard:vOnboard,home:vHome,tests:vTests,run:vRun,result:vResult,recs:vRecs,profs:vProfs,prof:vProf,compare:vCompare,unis:vUnis,uni:vUni,entrun:vEntRun,profile:vProfile,ai:vAI};
  if(!S.u && S.screen!=='auth') S.screen='auth';
  if(S.u && !S.u.consent && S.screen!=='auth') S.screen='consent';
  else if(S.u && S.u.profile && (S.u.profile.age==null || !S.u.profile.gender) && !['auth','consent','onboard'].includes(S.screen)) { S.screen='onboard'; S.p={}; }
@@ -1975,7 +2335,7 @@ function render(){
  const fresh = key!==S.lastKey; S.lastKey=key;
  document.body.classList.toggle('fresh', fresh);
  app.innerHTML=(V[S.screen]||vHome)();
- const showNav = S.u && S.u.profile && !['auth','consent','onboard','ai','run','entrun'].includes(S.screen);
+ const showNav = S.u && S.u.profile && !['auth','consent','onboard','ai','run','entrun','swipe','day'].includes(S.screen);
  const cur=ROOT_OF[S.screen];
  const hadScene=!!S.scene; checkStory();
  chrome.innerHTML = (showNav ? `<nav class="nav" aria-label="Разделы">${NAV.map(([k,l])=>`<button data-a="tab:${k}" ${cur===k?'aria-current="page"':''}>${ICON[k]}<span>${t(l)}</span></button>`).join('')}</nav>
@@ -1988,6 +2348,7 @@ function render(){
  if(fresh) countUp();
 }
 function bindInputs(){
+ if(S.screen==='swipe') bindSwipe();
  const af=document.getElementById('authForm'); if(af) af.addEventListener('submit',e=>{e.preventDefault(); doAuth();});
  const rf=document.getElementById('resetForm'); if(rf) rf.addEventListener('submit',e=>{e.preventDefault(); doReset();});
  const of=document.getElementById('onbForm'); if(of) of.addEventListener('submit',e=>{e.preventDefault(); syncDraftInputs(); const d=S.draft;
@@ -2025,14 +2386,23 @@ document.addEventListener('click', e=>{
   case 'run': { const st=u.tests[arg]; if(st.done){ go('result',{id:arg}); } else { if(!answered(u,arg) && !st.started){ st.started=1; st.sec=0; saveU(); ev('test_start',arg); } go('run',{id:arg}); } break; }
   case 'retake': u.tests[arg]={answers:{},idx:0,done:false,started:1,sec:0}; saveU(); ev('test_start',arg); go('run',{id:arg}); break;
   case 'res': go('result',{id:arg}); break;
-  case 'ans': { const id=S.p.id, st=u.tests[id], test=TESTS[id]; st.answers[st.idx]= test.type==='likert'? +arg : arg; saveU();
+  case 'ans': { const id=S.p.id, st=u.tests[id], test=TESTS[id]; const isNew=st.answers[st.idx]==null; st.answers[st.idx]= test.type==='likert'? +arg : arg; if(isNew){ addXP(u,10); cheerAnswer(answered(u,id), test.qs.length); } saveU();
      if(st.idx<test.qs.length-1){ setTimeout(()=>{ st.idx++; saveU(); render(); }, 180); render(); } else render(); break; }
   case 'qprev': { const st=u.tests[S.p.id]; if(st.idx>0){ st.idx--; saveU(); render(); } break; }
   case 'qnext': { const st=u.tests[S.p.id]; st.idx=Math.min(st.idx+1,TESTS[S.p.id].qs.length-1); saveU(); render(); break; }
-  case 'qfinish': { const id=S.p.id, st=u.tests[id]; if(answered(u,id)<TESTS[id].qs.length){ st.idx=TESTS[id].qs.findIndex((q,i)=>st.answers[i]==null); saveU(); render(); break; } st.done=true; saveU(); ev('test_done',id,st.sec||null); S.stack.pop(); S.screen='result'; S.p={id}; render(); window.scrollTo(0,0); break; }
+  case 'qfinish': { const id=S.p.id, st=u.tests[id]; if(answered(u,id)<TESTS[id].qs.length){ st.idx=TESTS[id].qs.findIndex((q,i)=>st.answers[i]==null); saveU(); render(); break; } st.done=true; addXP(u,50); saveU(); ev('test_done',id,st.sec||null); S.stack.pop(); S.screen='result'; S.p={id}; render(); window.scrollTo(0,0); cheer('party', pick('done'), tx('Бонус за тест','Тест үшін бонус'), 50, 2400); break; }
   case 'recs': { const r=recommend(u); ev('recs', r[0]&&r[0].p.id); go('recs'); break; }
   case 'prof': ev('prof_view',arg); go('prof',{id:arg}); break;
   case 'fav': { const i=u.favs.indexOf(arg); if(i>=0) u.favs.splice(i,1); else { u.favs.push(arg); ev('prof_fav',arg); } saveU(); render(); break; }
+  case 'swipe': S.sw={i:0,likes:[]}; ev('swipe_start'); go('swipe'); break;
+  case 'sw': swipeAnswer(+arg); break;
+  case 'swreset': S.sw={i:0,likes:[]}; render(); window.scrollTo(0,0); break;
+  case 'days': go('days'); break;
+  case 'day': S.day={id:arg,step:0,picked:null,score:0,rated:null}; ev('day_start',arg); go('day',{id:arg}); break;
+  case 'daypick': { const D=S.day, o=DAYS[D.id].steps[D.step].o[+arg]; if(D.picked!=null) break; D.picked=+arg; D.score+=o[1]; addXP(u, o[1]===2?15:5); saveU(); render();
+     if(o[1]===2) cheer('jump', pick('right'), '', 15); else if(o[1]===1) cheer('jump', tx('Неплохо!','Жаман емес!'), tx('но есть вариант лучше','бірақ жақсырақ нұсқа бар'), 5); else cheer('sad', tx('Хм, профи сделал бы иначе','Мамандар басқаша істер еді'), '', 5, 1500); break; }
+  case 'daynext': { const D=S.day, n=DAYS[D.id].steps.length; D.step++; D.picked=null; if(D.step>=n){ addXP(u,30); ev('day_done',D.id,null,D.score); saveU(); render(); window.scrollTo(0,0); cheer('party', tx('День прожит! 🎉','Күн аяқталды! 🎉'), `${D.score}/${n*2}`, 30, 2200); } else { render(); window.scrollTo(0,0); } break; }
+  case 'dayrate': { const D=S.day; D.rated=+arg; u.days_played=u.days_played||{}; u.days_played[D.id]=D.rated; if(D.rated===2 && !u.favs.includes(D.id)){ u.favs.push(D.id); ev('prof_fav',D.id); } ev('day_rate',D.id,null,D.rated); saveU(); render(); break; }
   case 'choose': { u.chosen=arg; ev('prof_choose',arg); const p=PROF[arg]; u.pair=PAIRS.find(x=>pairKey(x)===pairKey(p.ent))||null; if(!u.favs.includes(arg)) u.favs.push(arg); saveU(); render(); break; }
   case 'cmp': S.cmp=[]; go('compare'); break;
   case 'cmpt': { const i=S.cmp.indexOf(arg); if(i>=0) S.cmp.splice(i,1); else if(S.cmp.length<3) S.cmp.push(arg); render(); break; }
@@ -2041,9 +2411,10 @@ document.addEventListener('click', e=>{
   case 'saveuni': { const i=u.savedUnis.indexOf(arg); i>=0?u.savedUnis.splice(i,1):u.savedUnis.push(arg); saveU(); render(); break; }
   case 'ent': S.entRun={bank:arg,i:0,sel:null,checked:false,right:0,wrong:[],finished:false,sec:0}; ev('test_start','ent:'+arg); if(S.screen==='entrun'){ render(); window.scrollTo(0,0);} else go('entrun',{bank:arg}); break;
   case 'esel': S.entRun.sel=+arg; render(); break;
-  case 'echeck': { const R=S.entRun, q=ENT[R.bank].qs[R.i]; R.checked=true; if(R.sel===q[2]) R.right++; else R.wrong.push(R.i); S.entFx='check'; render(); S.entFx=null; break; }
+  case 'echeck': { const R=S.entRun, q=ENT[R.bank].qs[R.i]; R.checked=true; const ok=R.sel===q[2]; if(ok){ R.right++; R.streak=(R.streak||0)+1; } else { R.wrong.push(R.i); R.streak=0; } addXP(u, ok?15:5); saveU(); S.entFx='check'; render(); S.entFx=null;
+     if(ok) cheer('jump', pick('right'), R.streak>=3? tx(`🔥 ${R.streak} подряд!`,`🔥 Қатарынан ${R.streak}!`) : '', 15); else cheer('sad', pick('wrong'), '', 5, 1500); if(navigator.vibrate) try{ navigator.vibrate(ok?12:[30,40,30]); }catch(e){} break; }
   case 'enext': { const R=S.entRun, bank=ENT[R.bank]; if(R.i<bank.qs.length-1){ R.i++; R.sel=null; R.checked=false; S.entFx='next'; render(); S.entFx=null; window.scrollTo(0,0); }
-     else { R.finished=true; ev('test_done','ent:'+R.bank,R.sec||null,Math.round(R.right/bank.qs.length*100)); u.ent.push({bank:R.bank,right:R.right,total:bank.qs.length,date:Date.now(),wrongTopics:[...new Set(R.wrong.map(i=>bank.qs[i][4]))]}); if(u.ent.length>200) u.ent=u.ent.slice(-200); saveU(); render(); window.scrollTo(0,0); } break; }
+     else { R.finished=true; ev('test_done','ent:'+R.bank,R.sec||null,Math.round(R.right/bank.qs.length*100)); u.ent.push({bank:R.bank,right:R.right,total:bank.qs.length,date:Date.now(),wrongTopics:[...new Set(R.wrong.map(i=>bank.qs[i][4]))]}); if(u.ent.length>200) u.ent=u.ent.slice(-200); addXP(u,30); saveU(); render(); window.scrollTo(0,0); const pc=Math.round(R.right/bank.qs.length*100); cheer(pc>=50?'party':'jump', pc>=80? tx('Блестяще! 🎉','Керемет нәтиже! 🎉') : pc>=50? pick('done') : tx('Хорошее начало — попробуй ещё раз!','Жақсы бастама — тағы байқап көр!'), `${R.right}/${bank.qs.length} · ${pc}%`, 30, 2400); } break; }
   case 'editprof': S.draft=null; go('onboard'); break;
   case 'logout': S.confirmLogout=true; render(); break;
   case 'logoutno': S.confirmLogout=false; render(); break;
@@ -2052,8 +2423,8 @@ document.addEventListener('click', e=>{
      const card=document.getElementById('pcard'); S.flying=true;
      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
      if(card && !reduce) card.classList.add(side==='l'?'fly-l':'fly-r');
-     setTimeout(()=>{ st.answers[st.idx]=val; const last=st.idx===n-1; if(!last) st.idx++; 
-       const all=answered(u,id)===n; if(all && last){ st.done=true; saveU(); ev('test_done',id,st.sec||null); S.flying=false; S.prevAxes=null; S.stack.pop(); S.screen='result'; S.p={id}; render(); window.scrollTo(0,0); return; }
+     setTimeout(()=>{ const isNew=st.answers[st.idx]==null; st.answers[st.idx]=val; if(isNew){ addXP(u,10); } const last=st.idx===n-1; if(!last) st.idx++; if(isNew && !(last && answered(u,id)===n)) cheerAnswer(answered(u,id), n); 
+       const all=answered(u,id)===n; if(all && last){ st.done=true; addXP(u,50); saveU(); ev('test_done',id,st.sec||null); S.flying=false; S.prevAxes=null; S.stack.pop(); S.screen='result'; S.p={id}; render(); window.scrollTo(0,0); cheer('party', pick('done'), tx('Бонус за тест','Тест үшін бонус'), 50, 2400); return; }
        saveU(); S.popIn=true; render(); S.popIn=false; S.flying=false; }, reduce?0:230);
      break; }
   case 'hideinstall': store.set('tandau.installHidden',true); render(); break;
@@ -2073,7 +2444,21 @@ document.addEventListener('click', e=>{
 });
 
 function closeScene(){ if(!S.scene) return; if(S.scene.kind==='prologue'){ ensureStory(S.u).prologue=true; saveU(); } S.scene=null; render(); }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && S.scene) closeScene(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && S.scene) closeScene();
+ // быстрые клавиши в тестах: 1–5 — ответ, ← → — назад/вперёд, Enter — проверить/дальше
+ if(e.target.closest && e.target.closest('input,textarea,select')) return;
+ const click = sel => { const b=document.querySelector(sel); if(b && !b.disabled){ e.preventDefault(); b.click(); } };
+ if(S.screen==='swipe'){ if(e.key==='ArrowRight') click('[data-a="sw:1"]'); else if(e.key==='ArrowLeft') click('[data-a="sw:0"]'); else if(e.key==='ArrowDown') click('[data-a="sw:-1"]'); return; }
+ if(S.screen==='day'){ if(/^[1-3]$/.test(e.key)) click(`.opts .opt:nth-child(${e.key})`); else if(e.key==='Enter') click('[data-a="daynext"]'); return; }
+ if(S.screen==='run'){
+  if(S.p.id==='personality'){ if(e.key==='1'||e.key==='ArrowLeft') click('.pchoice.l'); else if(e.key==='2'||e.key==='ArrowRight') click('.pchoice.r'); return; }
+  if(/^[1-5]$/.test(e.key)) click(`.likert .opt[data-a="ans:${e.key}"], .opts .opt:nth-child(${e.key})`);
+  else if(e.key==='ArrowLeft') click('[data-a="qprev"]'); else if(e.key==='ArrowRight'||e.key==='Enter') click('[data-a="qnext"],[data-a="qfinish"]');
+ } else if(S.screen==='entrun' && S.entRun && !S.entRun.finished){
+  if(/^[1-5]$/.test(e.key) && !S.entRun.checked) click(`.burstbox:nth-child(${e.key}) .opt`);
+  else if(e.key==='Enter') click('[data-a="echeck"],[data-a="enext"]');
+ }
+});
 
 /* ========================== ЗАСТАВКА ==========================
    Если положить в репозиторий ролик (например, сгенерированный ИИ intro.mp4, вертикальный 9:16, без звука),
@@ -2135,7 +2520,7 @@ function showIntro(){
 // Firebase — та же база, что и у приложения Tandau (проект tandau1).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 try {
   const app = initializeApp({
     apiKey: "AIzaSyDkGvLnNnZeuxrKA-6qli9asljchovVk7w",
@@ -2161,6 +2546,13 @@ try {
     signOut(){ return signOut(auth).catch(() => {}); },
     uid(){ return auth.currentUser ? auth.currentUser.uid : null; },
     resetPassword(email){ return sendPasswordResetEmail(auth, email); },
+    // прогресс с другого устройства: тесты, ЕНТ, выбор — чтобы при входе с нового телефона ничего не пропало
+    async loadState(){
+      const u = auth.currentUser; if (!u) return null;
+      const snap = await getDoc(doc(db, 'users', u.uid)); if (!snap.exists()) return null;
+      const d = snap.data(); if (!d.stateJson) return null;
+      try { const st = JSON.parse(d.stateJson); return st && st.tests ? st : null; } catch (e) { return null; }
+    },
     async saveProfile(data){
       const u = auth.currentUser; if (!u) return;
       await setDoc(doc(db, 'users', u.uid), { ...data, uid: u.uid, updatedAt: serverTimestamp() }, { merge: true });

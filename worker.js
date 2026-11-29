@@ -220,7 +220,7 @@ async function track(req, env) {
 }
 
 const EVENT_NAMES = new Set(['time', 'screen', 'signup', 'login', 'onboard', 'test_start', 'test_done',
-  'prof_view', 'prof_choose', 'prof_fav', 'recs', 'ai_ask', 'uni_view', 'intro_skip', 'video']);
+  'prof_view', 'prof_choose', 'prof_fav', 'recs', 'ai_ask', 'uni_view', 'intro_skip', 'video', 'streak', 'swipe_start', 'swipe_done', 'day_start', 'day_done', 'day_rate']);
 
 async function events(req, env) {
   let b;
@@ -314,7 +314,31 @@ async function stats(env, days) {
     E(`SELECT day, COUNT(DISTINCT CASE WHEN name = 'test_done' THEN vid END) AS tested FROM events WHERE day >= ?1 GROUP BY day ORDER BY day`),
   ]);
   const ta = one(timeAll);
+
+  // ---- ключевые показатели продукта (KPI): рост, удержание, цель по пользователям ----
+  const prevFrom = almatyDay(Date.now() - (2 * days - 1) * 86400e3);
+  const [prev, returning, accAll, testsAll, entAll, aiAll, accPeriod] = await env.DB.batch([
+    q(`SELECT COUNT(DISTINCT vid) AS people, COUNT(*) AS visits FROM visits WHERE day >= ?1 AND day < ?2`, prevFrom, from),
+    q(`SELECT COUNT(*) AS n FROM (SELECT vid FROM visits WHERE day >= ?1 GROUP BY vid HAVING COUNT(DISTINCT day) >= 2)`, from),
+    q(`SELECT COUNT(DISTINCT vid) AS people FROM events WHERE name IN ('signup', 'login')`),
+    q(`SELECT COUNT(*) AS n, COUNT(DISTINCT vid) AS people FROM events WHERE name = 'test_done'`),
+    q(`SELECT AVG(v2) AS score, COUNT(*) AS n FROM events WHERE name = 'test_done' AND k LIKE 'ent:%' AND v2 IS NOT NULL`),
+    q(`SELECT COUNT(*) AS n FROM events WHERE name = 'ai_ask'`),
+    q(`SELECT COUNT(DISTINCT vid) AS people FROM events WHERE day >= ?1 AND name = 'signup'`, from),
+  ]);
+  const kpi = {
+    prev: one(prev),
+    returning: one(returning).n || 0,
+    accountsAll: one(accAll).people || 0,
+    newAccounts: one(accPeriod).people || 0,
+    testsAll: one(testsAll).n || 0,
+    testersAll: one(testsAll).people || 0,
+    entAvgScore: one(entAll).score,
+    entTests: one(entAll).n || 0,
+    aiAll: one(aiAll).n || 0,
+  };
   return {
+    kpi,
     ok: true, today, from, days,
     total: one(all), today_: one(t), week: one(w), period: one(p),
     byDay: byDay.results,

@@ -56,6 +56,10 @@ h3{font-family:var(--display);font-weight:500;font-size:22px;margin:32px 0 4px}
 td.good{color:#1E8657;font-weight:600}td.warn{color:var(--gold);font-weight:600}td.badc{color:var(--bad);font-weight:600}
 @media (max-width:640px){.funnel .st{grid-template-columns:1fr 90px}.funnel .fb{grid-column:1/-1;grid-row:2}}
 .muted{color:var(--muted)}
+.goal{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:end}
+.goal .gb{grid-column:1/-1;height:14px;background:var(--sky-soft);border-radius:7px;overflow:hidden}
+.goal .gb i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));border-radius:7px}
+.up{color:#1E8657;font-weight:600}.down{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -177,10 +181,63 @@ function table(title, kind, rows, note) {
     </tbody></table></div>`;
 }
 
+
+const GOAL_USERS = 30; // цель по зарегистрированным пользователям (замечание экспертов: 11 → 30)
+function delta(now, before) {
+  if (!before) return now ? '<span class="up">новое</span>' : '';
+  const d = Math.round(100 * (now - before) / before);
+  return d >= 0 ? `<span class="up">+${d}%</span>` : `<span class="down">${d}%</span>`;
+}
+function renderProduct(d) {
+  const k = d.kpi; if (!k) return '';
+  const p = d.period, f = (d.app && d.app.funnel) || {}, base = f.visited || p.people || 0;
+  const acc = k.accountsAll, goalPct = Math.min(100, Math.round(100 * acc / GOAL_USERS));
+  const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+  const per = d.days === 365 ? 'год' : d.days + ' дн.';
+  const cell = (l, n, s) => `<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="s muted">${s}</div></div>`;
+  return `
+    <div class="card goal">
+      <div><h2 style="margin:0">Цель: ${GOAL_USERS} пользователей с аккаунтом</h2>
+        <p class="muted" style="margin:4px 0 0">Сейчас ${num(acc)} · осталось ${num(Math.max(0, GOAL_USERS - acc))} · за ${per} новых аккаунтов: ${num(k.newAccounts)}</p></div>
+      <div class="n" style="font-family:var(--display);font-weight:700;font-size:34px">${goalPct}%</div>
+      <div class="gb"><i style="width:${goalPct}%"></i></div>
+    </div>
+    <div class="kpis">
+      ${cell('Рост аудитории за ' + per, num(p.people) + ' чел.', 'прошлый период: ' + num((k.prev || {}).people) + ' · ' + delta(p.people || 0, (k.prev || {}).people || 0))}
+      ${cell('Вернулись повторно', pc(k.returning, p.people), num(k.returning) + ' чел. заходили в 2+ разных дня')}
+      ${cell('Конверсия в тест', pc(f.test_done || 0, base), 'прошли хотя бы один тест из зашедших')}
+      ${cell('Конверсия в выбор профессии', pc(f.chose || 0, base), 'выбрали профессию из зашедших')}
+      ${cell('Тестов пройдено всего', num(k.testsAll), num(k.testersAll) + ' чел. · ' + (k.testersAll ? (k.testsAll / k.testersAll).toFixed(1) : '0') + ' теста на человека')}
+      ${cell('Средний балл пробного ЕНТ', k.entAvgScore != null ? Math.round(k.entAvgScore) + '%' : '—', 'правильных ответов · ' + num(k.entTests) + ' попыток')}
+      ${cell('Вопросов Қырану всего', num(k.aiAll), 'ИИ-помощник (Gemini)')}
+      ${cell('Средняя сессия', dur((d.app && d.app.time && d.app.time.perSession) || 0), 'активное время за один заход')}
+    </div>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" onclick="downloadCSV()">Скачать данные (CSV)</button></div>`;
+}
+let LAST = null;
+function downloadCSV() {
+  if (!LAST) return;
+  const rows = [['раздел', 'ключ', 'значение 1', 'значение 2', 'значение 3']];
+  (LAST.byDay || []).forEach(r => rows.push(['люди по дням', r.day, r.people, r.visits, r.new_people]));
+  const f = (LAST.app && LAST.app.funnel) || {};
+  Object.entries(f).forEach(([k, v]) => rows.push(['воронка', k, v, '', '']));
+  ((LAST.app && LAST.app.tests) || []).forEach(r => rows.push(['тесты', TEST_NAMES[r.k] || r.k, r.people_start, r.people_done, r.avg_score != null ? Math.round(r.avg_score) : '']));
+  ((LAST.app && LAST.app.profs) || []).forEach(r => rows.push(['профессии', PROF_NAMES[r.k] || r.k, r.people_view, r.chosen, r.favs]));
+  Object.entries(LAST.top || {}).forEach(([kind, list]) => (list || []).forEach(r => rows.push(['источник: ' + kind, nice(kind, r.k), r.people, r.visits, ''])));
+  Object.entries(LAST.kpi || {}).forEach(([k, v]) => rows.push(['KPI', k, typeof v === 'object' && v ? JSON.stringify(v) : v, '', '']));
+  const csv = '\ufeff' + rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'tandau-stats-' + LAST.today + '.csv'; a.click();
+}
+
 function render(d) {
+  LAST = d;
   const p = d.period, days = d.days;
   const since = d.total.since ? 'с ' + d.total.since.split('-').reverse().join('.') : '';
   show(`
+    ${renderProduct(d)}
+    <h3>Посещаемость</h3>
     <div class="kpis">
       ${kpi('Сегодня', d.today_.people, d.today_.visits, 'новых ' + num(d.today_.new_people))}
       ${kpi('За 7 дней', d.week.people, d.week.visits, 'новых ' + num(d.week.new_people))}
